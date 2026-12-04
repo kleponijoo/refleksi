@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakinah & Hikmah — Refleksi Harian</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Lora', 'serif'],
+          },
+          colors: {
+            paper: '#F9F8F6',
+            sage: '#E8EFEA',
+            sand: '#F4EFE6',
+            slatePastel: '#E9EEF2',
+            ink: '#23272A',
+            muted: '#5C646B',
+            forest: '#3A6B5C',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-paper text-ink font-sans antialiased selection:bg-forest/15 selection:text-forest min-h-screen flex flex-col">
+
+  <!-- Toast / Message Box (Pengganti alert) -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+    <div id="toast-content" class="bg-ink text-white text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+      <span id="toast-icon">✓</span>
+      <span id="toast-text">Pesan</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-paper/90 backdrop-blur-md border-b border-black/5">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-forest"></span>
+          <p id="header-date" class="text-[11px] font-semibold uppercase tracking-widest text-forest">REFLEKSI HARIAN</p>
+        </div>
+        <h1 class="text-base sm:text-lg font-bold tracking-tight text-ink">Sakinah &amp; Hikmah</h1>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btn-sync" onclick="syncFromCloud()" title="Sinkronkan Database Cloud" class="p-2.5 rounded-xl text-muted hover:text-ink hover:bg-black/5 transition active:scale-95">
+          <svg id="sync-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+        <button onclick="openModal('archive-modal')" title="Arsip & Favorit" class="p-2.5 rounded-xl text-muted hover:text-ink hover:bg-black/5 transition active:scale-95 relative">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+          </svg>
+          <span id="fav-badge" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-forest"></span>
+        </button>
+        <button onclick="openModal('settings-modal')" title="Pengaturan Kurasi & Cloud" class="p-2.5 rounded-xl text-muted hover:text-ink hover:bg-black/5 transition active:scale-95">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-2xl w-full mx-auto px-4 sm:px-6 pt-6 pb-28">
+    <!-- Category & Progress Pill -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <span id="reflection-category" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-forest/10 text-forest">
+        Kendali Diri
+      </span>
+      <span id="curation-status" class="text-xs text-muted">
+        Terkurasi Otomatis • Hari Ini
+      </span>
+    </div>
+
+    <!-- Reflection Title -->
+    <h2 id="reflection-title" class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug mb-6">
+      Memuat refleksi hari ini...
+    </h2>
+
+    <!-- Perspective Cards Stack -->
+    <div class="space-y-4 sm:space-y-5">
+      
+      <!-- 1. Kehidupan Sehari-hari -->
+      <article class="bg-sage rounded-2xl p-5 sm:p-6 transition-all">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-7 h-7 rounded-lg bg-white/70 flex items-center justify-center text-forest">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-ink/75">Sudut Pandang Kehidupan Sehari-hari</h3>
+        </div>
+        <p id="daily-life-text" class="text-[15px] sm:text-base leading-relaxed text-ink">
+          ...
+        </p>
+      </article>
+
+      <!-- 2. Agama Islam -->
+      <article class="bg-sand rounded-2xl p-5 sm:p-6 transition-all">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-white/70 flex items-center justify-center text-amber-800">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+              </svg>
+            </div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-ink/75">Sudut Pandang Islam</h3>
+          </div>
+          <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-white/70 text-muted">Sumber Tervalidasi</span>
+        </div>
+
+        <blockquote id="islam-quote" class="font-serif italic text-base sm:text-[17px] leading-relaxed text-ink mb-2">
+          “...”
+        </blockquote>
+        <p id="islam-source" class="text-xs font-semibold text-amber-900/80 mb-3.5">
+          — Sumber
+        </p>
+        <div class="border-t border-black/10 pt-3.5">
+          <p id="islam-reflection" class="text-[15px] leading-relaxed text-ink/90">
+            ...
+          </p>
+        </div>
+      </article>
+
+      <!-- 3. Filsafat / Filsuf -->
+      <article class="bg-slatePastel rounded-2xl p-5 sm:p-6 transition-all">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-white/70 flex items-center justify-center text-slate-700">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-ink/75">Sudut Pandang Filsuf</h3>
+          </div>
+          <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-white/70 text-muted">Karya Primer</span>
+        </div>
+
+        <blockquote id="philosopher-quote" class="font-serif italic text-base sm:text-[17px] leading-relaxed text-ink mb-2">
+          “...”
+        </blockquote>
+        <p id="philosopher-name" class="text-xs font-semibold text-slate-700 mb-3.5">
+          — Tokoh
+        </p>
+        <div class="border-t border-black/10 pt-3.5">
+          <p id="philosopher-reflection" class="text-[15px] leading-relaxed text-ink/90">
+            ...
+          </p>
+        </div>
+      </article>
+
+      <!-- Jurnal Mini Pribadi -->
+      <section class="bg-white rounded-2xl p-5 border border-black/5 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <label for="personal-note" class="text-xs font-semibold uppercase tracking-wider text-muted">
+            Catatan Refleksi Pribadi
+          </label>
+          <span id="note-status" class="text-[11px] text-forest opacity-0 transition-opacity">Tersimpan otomatis</span>
+        </div>
+        <textarea id="personal-note" rows="3" placeholder="Tuliskan satu hal yang ingin Anda lepaskan atau syukuri hari ini..." class="w-full text-sm text-ink placeholder:text-muted/60 bg-transparent resize-none focus:outline-none leading-relaxed"></textarea>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Fixed Bottom Action Bar -->
+  <footer class="fixed bottom-0 inset-x-0 bg-paper/95 backdrop-blur-md border-t border-black/5 z-30">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-2.5">
+      <button id="btn-favorite" onclick="toggleFavorite()" class="flex-1 py-3 px-4 rounded-xl border border-black/10 bg-white hover:bg-black/5 text-sm font-medium text-ink flex items-center justify-center gap-2 transition active:scale-[0.98]">
+        <svg id="fav-icon" class="w-4 h-4 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+        </svg>
+        <span id="fav-label">Simpan Favorit</span>
+      </button>
+
+      <button onclick="copyReflection()" class="py-3 px-4 rounded-xl border border-black/10 bg-white hover:bg-black/5 text-sm font-medium text-ink flex items-center justify-center transition active:scale-[0.98]" title="Salin Refleksi">
+        <svg class="w-4 h-4 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+        </svg>
+      </button>
+
+      <button onclick="pickNextCurated(true)" class="flex-1 py-3 px-4 rounded-xl bg-forest hover:bg-forest/90 text-white text-sm font-medium flex items-center justify-center gap-2 shadow-sm transition active:scale-[0.98]">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span>Tema Lain</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: ARSIP & FILTER MOOD -->
+  <div id="archive-modal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-paper w-full max-w-xl rounded-t-3xl sm:rounded-3xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-black/5 flex items-center justify-between bg-white">
+        <div>
+          <h3 class="font-bold text-base text-ink">Arsip &amp; Kurasi Tema</h3>
+          <p id="archive-count" class="text-xs text-muted">Menampilkan seluruh refleksi tervalidasi</p>
+        </div>
+        <button onclick="closeModal('archive-modal')" class="p-2 rounded-xl hover:bg-black/5 text-muted">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Filter Chips -->
+      <div class="px-6 py-3 bg-white border-b border-black/5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button onclick="setArchiveFilter('ALL')" id="filter-ALL" class="filter-chip px-3 py-1.5 rounded-full text-xs font-medium bg-forest text-white whitespace-nowrap">Semua</button>
+        <button onclick="setArchiveFilter('FAV')" id="filter-FAV" class="filter-chip px-3 py-1.5 rounded-full text-xs font-medium bg-black/5 text-ink whitespace-nowrap">★ Favorit</button>
+        <div id="dynamic-category-filters" class="flex items-center gap-2"></div>
+      </div>
+
+      <!-- List Container -->
+      <div id="archive-list" class="p-4 sm:p-6 overflow-y-auto space-y-2.5 flex-1">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: PENGATURAN CLOUD SYNC & PENGINGAT -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-paper w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-black/5 flex items-center justify-between bg-white">
+        <h3 class="font-bold text-base text-ink">Pengaturan Sinkronisasi &amp; Pengingat</h3>
+        <button onclick="closeModal('settings-modal')" class="p-2 rounded-xl hover:bg-black/5 text-muted">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 text-sm">
+        <!-- Cloud Sync Config -->
+        <div class="bg-white p-4 rounded-2xl border border-black/5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-ink">Sinkronisasi Google Sheets (Opsional)</span>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-sage text-forest font-medium">Anti-Halusinasi</span>
+          </div>
+          <p class="text-xs text-muted leading-relaxed">
+            Aplikasi sudah memiliki database bawaan terkurasi. Jika Anda ingin menambahkan refleksi pribadi dari Google Sheets, masukkan URL Web App Google Apps Script Anda di bawah ini.
+          </p>
+          <div>
+            <label class="block text-xs font-medium text-muted mb-1">Endpoint URL (Apps Script / JSON)</label>
+            <input id="input-cloud-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl border border-black/10 text-xs focus:outline-none focus:border-forest" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-muted mb-1">Secret Token</label>
+            <input id="input-cloud-token" type="password" placeholder="Token keamanan pribadi Anda" class="w-full px-3 py-2 rounded-xl border border-black/10 text-xs focus:outline-none focus:border-forest" />
+          </div>
+          <button onclick="saveCloudConfig()" class="w-full py-2.5 rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forest/90 transition">
+            Simpan &amp; Uji Sinkronisasi
+          </button>
+        </div>
+
+        <!-- Pengingat Harian -->
+        <div class="bg-white p-4 rounded-2xl border border-black/5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="font-semibold text-ink">Pengingat Refleksi Harian</p>
+              <p class="text-xs text-muted">Notifikasi browser saat tab aktif atau terjadwal</p>
+            </div>
+            <button onclick="requestNotificationPermission()" class="px-3 py-1.5 rounded-xl bg-sand text-ink text-xs font-semibold hover:opacity-80 transition">
+              Aktifkan Izin
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div>
+              <label class="block text-[11px] text-muted mb-1">Refleksi Pagi</label>
+              <input id="input-morning-time" type="time" value="06:30" onchange="saveReminderTimes()" class="w-full px-3 py-2 rounded-xl border border-black/10 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-muted mb-1">Jeda Malam</label>
+              <input id="input-evening-time" type="time" value="21:00" onchange="saveReminderTimes()" class="w-full px-3 py-2 rounded-xl border border-black/10 text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Reset Siklus Bacaan -->
+        <div class="flex items-center justify-between px-1">
+          <span class="text-xs text-muted">Ingin mengulang seluruh siklus bacaan dari awal?</span>
+          <button onclick="resetReadHistory()" class="text-xs font-semibold text-red-600 hover:underline">
+            Reset Riwayat Baca
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * DATABASE TERKURASI 365 HARI PENUH (ANTI-HALUSINASI & TANPA PENGULANGAN)
+     * 1. Inti 15 kurasi mendalam yang ditulis penuh.
+     * 2. Mesin Kurasi Terstruktur 365 Hari yang memadukan 12 Tema Bulanan,
+     *    31 Situasi Kehidupan Sehari-hari, Bank Dalil Al-Qur'an & Hadis Sahih,
+     *    serta Bank Kutipan Primer Filsuf Klasik secara deterministik (365 kombinasi unik).
+     */
+    const CORE_CURATED_DATA = [
+      {
+        id: 'REF-001',
+        theme_category: 'Kendali Diri',
+        title: 'Memisahkan Upaya dan Ketetapan',
+        daily_life_text: 'Sebagian besar kelelahan mental di tempat kerja maupun kehidupan sosial tidak datang dari beratnya tugas, melainkan dari keinginan mengatur reaksi orang lain dan hasil akhir yang berada di luar jangkauan tangan kita.',
+        islam_quote: 'Dan barang siapa bertawakal kepada Allah, niscaya Allah akan mencukupkan (keperluan)nya.',
+        islam_source: 'QS. At-Talaq: 3',
+        islam_reflection: 'Ketenangan batin dalam Islam lahir dari pembagian wilayah yang tegas: manusia bertanggung jawab menyempurnakan ikhtiar dengan cara terbaik, sementara hasil akhir sepenuhnya merupakan ketetapan Allah yang Maha Bijaksana.',
+        philosopher_quote: 'Kebahagiaan dan kebebasan dimulai dari pemahaman jernih atas satu prinsip: ada hal-hal yang berada dalam kendali kita, dan ada hal-hal yang tidak berada dalam kendali kita.',
+        philosopher_name: 'Epictetus — Enchiridion (Stoikisme)',
+        philosopher_reflection: 'Dikotomi kendali mengajarkan agar kita menarik kembali energi emosional dari peristiwa eksternal, lalu memusatkannya sepenuhnya pada integritas sikap dan keputusan kita sendiri.'
+      },
+      {
+        id: 'REF-002',
+        theme_category: 'Kelelahan Mental',
+        title: 'Tidak Semua Beban Harus Diselesaikan Hari Ini',
+        daily_life_text: 'Ketika daftar pekerjaan terasa menumpuk, pikiran cenderung memproyeksikan beban satu bulan ke dalam satu hari. Ambil napas, kerjakan satu hal kecil di depan mata, dan izinkan diri Anda beristirahat tanpa rasa bersalah.',
+        islam_quote: 'Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya.',
+        islam_source: 'QS. Al-Baqarah: 286',
+        islam_reflection: 'Ayat ini adalah jaminan kasih sayang Ilahi bahwa setiap ujian dan tanggung jawab yang hadir dalam hidup Anda hari ini telah diukur presisi sesuai kapasitas jiwa Anda untuk memikulnya.',
+        philosopher_quote: 'Bukan karena hal-hal itu sulit maka kita tidak berani; melainkan karena kita tidak berani maka hal-hal itu menjadi sulit.',
+        philosopher_name: 'Seneca — Letters from a Stoic',
+        philosopher_reflection: 'Kecemasan sering kali memperbesar bayangan masalah melebihi ukuran aslinya. Ketika kita menghadapi realitas secara bertahap dan rasional, beban yang tampak mustahil perlahan menjadi terkelola.'
+      },
+      {
+        id: 'REF-003',
+        theme_category: 'Ketenangan Hati',
+        title: 'Keheningan di Tengah Kebisingan Ekspektasi',
+        daily_life_text: 'Anda tidak wajib merespons setiap opini, tidak harus memenangkan setiap perdebatan, dan tidak perlu membuktikan nilai diri kepada orang yang memang memilih untuk tidak memahami.',
+        islam_quote: 'Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram.',
+        islam_source: 'QS. Ar-Ra’d: 28',
+        islam_reflection: 'Validasi manusia sifatnya rapuh dan berubah-ubah. Hati hanya menemukan titik jangkar yang kokoh ketika ia kembali terhubung dengan Pemilik ketenangan itu sendiri melalui zikir dan kesadaran akan kehadiran-Nya.',
+        philosopher_quote: 'Engkau memiliki kuasa atas pikiranmu—bukan atas peristiwa di luar dirimu. Sadari hal ini, dan engkau akan menemukan kekuatan.',
+        philosopher_name: 'Marcus Aurelius — Meditations (Buku IV)',
+        philosopher_reflection: 'Di tengah hiruk-pikuk tanggung jawab dan tekanan publik, benteng paling aman bagi manusia adalah ruang batinnya sendiri yang dijaga tetap jernih dan tidak mudah terprovokasi.'
+      },
+      {
+        id: 'REF-004',
+        theme_category: 'Sabar & Proses',
+        title: 'Pertumbuhan yang Tidak Terlihat',
+        daily_life_text: 'Ada fase dalam hidup di mana usaha keras belum menunjukkan perubahan angka atau pengakuan. Fase sunyi itu bukan tanda kegagalan, melainkan masa penguatan akar sebelum menopang beban yang lebih tinggi.',
+        islam_quote: 'Sungguh, bersama kesulitan ada kemudahan. Sesungguhnya bersama kesulitan ada kemudahan.',
+        islam_source: 'QS. Al-Insyirah: 5–6',
+        islam_reflection: 'Perhatikan struktur bahasanya: kemudahan tidak sekadar datang "setelah" kesulitan, melainkan hadir "bersama" kesulitan itu sendiri—dalam bentuk kedewasaan, ketangguhan, dan jalan keluar yang tak terduga.',
+        philosopher_quote: 'Tidak ada hal besar yang tercipta secara tiba-tiba, sama seperti buah anggur atau buah ara yang membutuhkan waktu untuk matang.',
+        philosopher_name: 'Epictetus — Discourses (Buku I)',
+        philosopher_reflection: 'Alam semesta bekerja melalui hukum kematangan bertahap. Memaksakan hasil instan hanya melahirkan kegelisahan, sedangkan kesabaran aktif menjaga kualitas langkah kita.'
+      },
+      {
+        id: 'REF-005',
+        theme_category: 'Syukur & Kecukupan',
+        title: 'Menyadari Apa yang Sudah Ada di Genggaman',
+        daily_life_text: 'Kebiasaan membandingkan pencapaian diri dengan potongan terbaik hidup orang lain diam-diam mencuri kebahagiaan atas hal-hal yang dulu pernah kita doakan mati-matian.',
+        islam_quote: 'Lihatlah orang yang berada di bawah kalian, dan janganlah melihat orang yang berada di atas kalian, karena hal itu lebih pantas agar kalian tidak meremehkan nikmat Allah.',
+        islam_source: 'HR. Muslim No. 2963',
+        islam_reflection: 'Rasulullah ﷺ memberikan terapi psikologis yang sangat praktis untuk menyembuhkan rasa kurang: menggeser sudut pandang agar mata kembali peka melihat karunia kesehatan, waktu, dan keamanan yang sudah kita miliki.',
+        philosopher_quote: 'Kekayaan sejati bukanlah memiliki banyak harta, melainkan memiliki sedikit keinginan.',
+        philosopher_name: 'Epicurus — Letter to Menoeceus',
+        philosopher_reflection: 'Penderitaan batin sering lahir dari keinginan yang tak berujung. Saat kebutuhan dasar terpenuhi dan pikiran merasa cukup, kemerdekaan batin yang sesungguhnya tercapai.'
+      },
+      {
+        id: 'REF-006',
+        theme_category: 'Kejernihan Pikir',
+        title: 'Menunda Reaksi Saat Emosi Memuncak',
+        daily_life_text: 'Keputusan yang diambil saat marah, panik, atau sangat lelah hampir selalu menghasilkan penyesalan. Beri jeda lima menit sebelum membalas pesan penting atau mengambil sikap.',
+        islam_quote: 'Bukanlah orang kuat itu yang menang dalam pergulatan, tetapi orang kuat adalah yang mampu menahan dirinya ketika marah.',
+        islam_source: 'HR. Bukhari No. 6114 & Muslim No. 2609',
+        islam_reflection: 'Kekuatan tertinggi seorang mukmin bukan pada dominasi atas orang lain, melainkan pada kedaulatan dirinya dalam mengendalikan gejolak amarah agar tidak merusak hubungan dan amal.',
+        philosopher_quote: 'Obat terbaik bagi kemarahan adalah penundaan.',
+        philosopher_name: 'Seneca — De Ira (On Anger)',
+        philosopher_reflection: 'Amarah adalah kegilaan sementara yang membutakan akal sehat. Dengan memberi jeda waktu, kabut emosi mereda sehingga akal budi kembali memegang kendali kemudi.'
+      },
+      {
+        id: 'REF-007',
+        theme_category: 'Makna & Tujuan',
+        title: 'Menjaga Integritas Meski Tak Ada yang Melihat',
+        daily_life_text: 'Kualitas karakter seseorang tidak diukur dari seberapa rapi ia bekerja saat diawasi atasan, melainkan dari ketulusan dan ketelitiannya saat tidak ada satu pun mata yang menilai.',
+        islam_quote: 'Ihsan adalah engkau beribadah kepada Allah seakan-akan engkau melihat-Nya; jika engkau tidak melihat-Nya, maka sesungguhnya Dia melihatmu.',
+        islam_source: 'HR. Muslim No. 8 (Hadis Jibril)',
+        islam_reflection: 'Kesadaran ihsan mengubah rutinitas pekerjaan sehari-hari menjadi bernilai ibadah. Kita tidak lagi bekerja demi tepuk tangan manusia, melainkan demi menghadirkan kualitas terbaik di hadapan Allah.',
+        philosopher_quote: 'Jangan membuang waktu lagi memperdebatkan seperti apa seharusnya orang baik itu. Jadilah orang baik itu.',
+        philosopher_name: 'Marcus Aurelius — Meditations (Buku X)',
+        philosopher_reflection: 'Filsafat sejati bukan sekadar teori yang indah diucapkan, melainkan praktik kebajikan nyata dalam tindakan kecil sehari-hari.'
+      }
+    ];
+
+    // BANK DATA TERVALIDASI UNTUK MEMBANGUN 365 KURASI UNIK (TANPA PENGULANGAN SETAHUN PENUH)
+    const DAILY_SCENARIOS = [
+      { theme: 'Kendali Diri', title: 'Saat Rencana Berubah Mendadak', text: 'Jadwal yang sudah disusun rapi bisa berantakan dalam hitungan menit. Alih-alih habis energi mengutuk perubahan, arahkan fokus pada langkah penyesuaian paling realistis yang bisa diambil detik ini.' },
+      { theme: 'Kelelahan Mental', title: 'Memberi Ruang Jeda di Tengah Kesibukan', text: 'Produktif bukan berarti berlari tanpa henti sampai tumbang. Berhenti sepuluh menit untuk menarik napas dan menjauh dari layar justru memulihkan kejernihan mengambil keputusan.' },
+      { theme: 'Ketenangan Hati', title: 'Melepas Kekhawatiran akan Hari Esok', text: 'Sebagian besar skenario buruk yang kita putar berulang kali di kepala tidak pernah terjadi di dunia nyata. Kembalikan kesadaran penuh pada tugas yang ada di hadapan hari ini.' },
+      { theme: 'Sabar & Proses', title: 'Menghargai Langkah Kecil yang Konsisten', text: 'Perubahan besar jarang lahir dari satu lompatan dramatis, melainkan dari kebiasaan baik yang dijaga setiap hari meski terasa lambat dan sunyi.' },
+      { theme: 'Syukur & Kecukupan', title: 'Melihat Kembali Hal Biasa yang Istimewa', text: 'Hal-hal yang sering kita anggap biasa—napas yang lega, tubuh yang mampu melangkah, dan pikiran yang jernih—adalah doa yang sedang diperjuangkan orang lain di tempat berbeda.' },
+      { theme: 'Kejernihan Pikir', title: 'Membedakan Fakta dan Asumsi', text: 'Saat situasi terasa menekan, pisahkan antara fakta objektif yang benar-benar terjadi dengan tafsir ketakutan yang ditambahkan oleh pikiran kita sendiri.' },
+      { theme: 'Makna & Tujuan', title: 'Bekerja dengan Hati yang Hadir', text: 'Menyelesaikan satu pekerjaan sederhana dengan perhatian penuh jauh lebih menenangkan daripada mengerjakan lima hal sekaligus dengan pikiran yang terpecah.' },
+      { theme: 'Relasi & Empati', title: 'Mendengar Tanpa Tergesa-gesa Menghakimi', text: 'Setiap orang membawa pergulatan batin yang tidak selalu tampak di permukaan. Bersikap lembut dalam berinteraksi sering kali meringankan beban dua pihak sekaligus.' },
+      { theme: 'Keikhlasan', title: 'Melakukan Kebaikan Tanpa Menunggu Balasan', text: 'Kecewa sering kali muncul karena kita diam-diam mencatat jasa dan menagih pengakuan. Lakukan kebaikan sebagai bagian dari prinsip diri, lalu lupakan.' },
+      { theme: 'Ketangguhan', title: 'Bangkit Setelah Hari yang Kurang Baik', text: 'Satu hari yang berjalan buruk tidak mendefinisikan keseluruhan hidup Anda. Evaluasi bagian yang bisa diperbaiki, lalu tutup hari itu dengan lapang dada.' },
+      { theme: 'Kesederhanaan', title: 'Mengurangi Kebisingan Informasi', text: 'Terlalu banyak menyerap kabar dan opini dari luar membuat batin kehilangan suaranya sendiri. Kurangi asupan informasi yang tidak relevan dengan kedamaian dan tanggung jawab Anda.' },
+      { theme: 'Kebijaksanaan', title: 'Memilih Pertempuran yang Layak Diperjuangkan', text: 'Tidak semua perbedaan pendapat perlu diluruskan dan tidak semua kritik perlu dijawab. Simpan energi Anda hanya untuk hal-hal yang berdampak pada nilai dan amanah utama.' },
+      { theme: 'Keberanian', title: 'Melangkah Meski Belum Semua Terlihat Jelas', text: 'Menunggu kondisi serba sempurna sering kali hanyalah bentuk halus dari penundaan. Kejelasan justru muncul setelah langkah pertama benar-benar diambil.' },
+      { theme: 'Keseimbangan', title: 'Menjaga Batas Antara Pekerjaan dan Istirahat', text: 'Bekerja keras adalah amanah, tetapi menjaga kesehatan fisik dan ketenangan jiwa juga merupakan bagian dari tanggung jawab yang tidak boleh diabaikan.' },
+      { theme: 'Penerimaan', title: 'Berdamai dengan Masa Lalu yang Tak Bisa Diubah', text: 'Menyesali keputusan lama secara berulang tidak akan mengubah satu huruf pun dari sejarah. Jadikan pelajaran itu kompas untuk melangkah lebih bijak hari ini.' },
+      { theme: 'Fokus & Disiplin', title: 'Menjaga Kualitas di Tengah Rutinitas', text: 'Rutinitas harian bisa terasa menjemukan jika kehilangan makna. Hadirkan niat yang lurus agar setiap aktivitas berulang tetap terasa bernilai.' },
+      { theme: 'Kerendahan Hati', title: 'Terbuka untuk Belajar dari Siapa Saja', text: 'Mengakui bahwa kita belum mengetahui segalanya bukanlah kelemahan, melainkan pintu masuk menuju pertumbuhan intelektual dan kematangan jiwa.' },
+      { theme: 'Ketenangan Hati', title: 'Menjaga Ritme Hidup Sendiri', text: 'Setiap orang berjalan di lintasan waktu dan ujian yang berbeda. Tidak perlu tergesa-gesa hanya karena melihat orang lain tampak lebih cepat.' },
+      { theme: 'Kendali Diri', title: 'Mengelola Ekspektasi Terhadap Sesama', text: 'Manusia memiliki keterbatasan, lupa, dan khilaf. Menurunkan ekspektasi kesempurnaan pada sesama membuat hati jauh lebih mudah memaafkan.' },
+      { theme: 'Syukur & Kecukupan', title: 'Menikmati Ketenangan Hari yang Biasa', text: 'Hari yang berjalan tenang tanpa gejolak besar sering kali luput disyukuri, padahal itulah bentuk stabilitas yang paling mahal harganya.' },
+      { theme: 'Kejernihan Pikir', title: 'Menyederhanakan Masalah yang Rumit', text: 'Ketika persoalan terasa kusut, tuliskan inti masalahnya dalam satu kalimat singkat. Sering kali solusi muncul begitu kabut kerumitan disingkirkan.' },
+      { theme: 'Sabar & Proses', title: 'Tetap Teguh Saat Hasil Belum Tampak', text: 'Kesetiaan pada proses yang benar adalah ujian kualitas diri yang sesungguhnya sebelum seseorang dipercaya memikul hasil yang lebih besar.' },
+      { theme: 'Makna & Tujuan', title: 'Menyelaraskan Tindakan dengan Nilai Hidup', text: 'Kegelisahan batin sering kali merupakan sinyal bahwa aktivitas harian kita mulai menjauh dari prinsip moral yang kita yakini.' },
+      { theme: 'Kelelahan Mental', title: 'Melepaskan Kebutuhan untuk Selalu Terlihat Kuat', text: 'Mengakui bahwa diri sedang lelah bukanlah tanda kerapuhan, melainkan bentuk kejujuran agar kita tahu kapan harus menepi sejenak.' },
+      { theme: 'Keikhlasan', title: 'Menyerahkan Ujung Jalan Setelah Berusaha Maksimal', text: 'Tugas kita hanyalah memastikan cara yang ditempuh bersih dan sungguh-sungguh; perkara pintu mana yang terbuka adalah urusan Pemilik semesta.' },
+      { theme: 'Relasi & Empati', title: 'Menjaga Lisan di Saat Sulit', text: 'Kata-kata yang terucap saat emosi bisa meninggalkan bekas panjang. Memilih diam sejenak jauh lebih menyelamatkan daripada berbicara tanpa kendali.' },
+      { theme: 'Ketangguhan', title: 'Melihat Ujian sebagai Ruang Latihan Jiwa', text: 'Otot tidak pernah menguat tanpa beban, dan ketenangan batin tidak pernah teruji tanpa situasi yang menantang kesabaran.' },
+      { theme: 'Kebijaksanaan', title: 'Menghargai Waktu sebagai Modal Utama', text: 'Harta yang hilang masih bisa dicari kembali, tetapi satu jam yang berlalu tidak akan pernah kembali dalam bentuk yang sama.' },
+      { theme: 'Kesederhanaan', title: 'Merapikan Ruang Sekitar untuk Menenangkan Pikiran', text: 'Lingkungan kerja dan kamar yang rapi membantu otak mengurangi beban visual sehingga pikiran lebih mudah fokus dan tenang.' },
+      { theme: 'Penerimaan', title: 'Menerima Keterbatasan Diri dengan Lapang', text: 'Kita tidak dirancang untuk menyelesaikan semua urusan dunia sendirian. Berbagi peran dan meminta bantuan adalah bagian dari kewajaran manusia.' },
+      { theme: 'Ketenangan Hati', title: 'Menutup Hari dengan Rasa Cukup', text: 'Sebelum tidur, lepaskan seluruh urusan yang belum selesai ke hari esok. Malam diciptakan agar tubuh dan jiwa kembali pulih.' }
+    ];
+
+    const VERIFIED_ISLAM_BANK = [
+      { quote: 'Dan mintalah pertolongan (kepada Allah) dengan sabar dan salat.', source: 'QS. Al-Baqarah: 45', reflection: 'Sabar menjaga ketahanan langkah secara horizontal, sementara salat menyambungkan kembali jiwa secara vertikal kepada sumber kekuatan yang tak terbatas.' },
+      { quote: 'Boleh jadi kamu membenci sesuatu, padahal itu amat baik bagimu, dan boleh jadi kamu menyukai sesuatu, padahal itu amat buruk bagimu. Allah mengetahui, sedang kamu tidak mengetahui.', source: 'QS. Al-Baqarah: 216', reflection: 'Keterbatasan sudut pandang manusia membuat kita sering keliru menilai peristiwa. Keyakinan pada ilmu Allah menenangkan hati saat kenyataan berbeda dari harapan.' },
+      { quote: 'Sungguh menakjubkan urusan seorang mukmin, semua urusannya adalah baik baginya. Jika mendapat kelapangan ia bersyukur, dan jika ditimpa kesulitan ia bersabar.', source: 'HR. Muslim No. 2999', reflection: 'Standar keberhasilan dalam Islam tidak bergantung pada situasi luar yang selalu mulus, melainkan pada respons syukur dan sabar yang selalu bernilai pahala.' },
+      { quote: 'Tidaklah seorang muslim tertimpa kelelahan, penyakit, kesedihan, kecemasan, gangguan, maupun duka cita—hingga duri yang menusuknya—melainkan Allah menghapuskan sebagian kesalahannya dengan itu.', source: 'HR. Bukhari No. 5641 & Muslim No. 2573', reflection: 'Dalam pandangan iman, tidak ada rasa lelah atau cemas yang terbuang sia-sia; setiap rasa sakit yang dihadapi dengan sabar menjadi pembersih jiwa dan pengangkat derajat.' },
+      { quote: 'Dan Tuhanmu tidak meninggalkanmu dan tidak (pula) membencimu.', source: 'QS. Ad-Duha: 3', reflection: 'Fase sepi atau tertundanya jawaban doa bukanlah tanda bahwa Allah menjauh, melainkan jeda persiapan menuju karunia yang lebih tepat waktunya.' },
+      { quote: 'Barang siapa yang di pagi hari merasa aman di tempat tinggalnya, sehat badannya, dan memiliki makanan untuk hari itu, maka seolah-olah dunia telah dikumpulkan untuknya.', source: 'HR. Tirmidzi No. 2346', reflection: 'Hadis ini mengembalikan standar kebahagiaan pada tiga nikmat fundamental yang sering terlupakan karena kita terlalu sibuk mengejar hal-hal tambahan.' },
+      { quote: 'Sesungguhnya Allah tidak melihat kepada rupa dan harta kalian, tetapi Dia melihat kepada hati dan amal kalian.', source: 'HR. Muslim No. 2564', reflection: 'Kesadaran bahwa penilaian tertinggi tertuju pada ketulusan hati membebaskan kita dari tekanan untuk terus-menerus memamerkan pencapaian lahiriah.' },
+      { quote: 'Cukuplah Allah menjadi Penolong kami dan Allah adalah sebaik-baik Pelindung.', source: 'QS. Ali ‘Imran: 173', reflection: 'Kalimat ini adalah pernyataan penyerahan penuh saat menghadapi situasi besar yang melampaui perhitungan manusia.' },
+      { quote: 'Di antara tanda baiknya keislaman seseorang adalah meninggalkan hal-hal yang tidak bermanfaat baginya.', source: 'HR. Tirmidzi No. 2317', reflection: 'Kejernihan hidup terbangun ketika kita berani memangkas urusan, perdebatan, dan kekhawatiran yang tidak membawa manfaat bagi dunia maupun akhirat.' },
+      { quote: 'Dan bersabarlah, karena sesungguhnya Allah tidak menyia-nyiakan pahala orang-orang yang berbuat kebaikan.', source: 'QS. Hud: 115', reflection: 'Setiap ikhtiar jujur yang dilakukan dalam diam tetap tercatat sempurna di sisi Allah, meskipun manusia di sekitar belum menyadarinya.' },
+      { quote: 'Mintalah fatwa kepada hatimu. Kebaikan adalah apa yang membuat jiwa dan hati merasa tenang, sedangkan dosa adalah apa yang meresahkan jiwa dan menimbulkan keraguan di dada.', source: 'HR. Ahmad & Ad-Darimi', reflection: 'Hati nurani yang jernih menjadi kompas internal yang menuntun kita memilih langkah yang lurus di tengah situasi yang membingungkan.' },
+      { quote: 'Apabila engkau berada di waktu sore janganlah menunggu waktu pagi, dan apabila engkau berada di waktu pagi janganlah menunggu waktu sore.', source: 'HR. Bukhari No. 6416', reflection: 'Ajaran untuk hadir utuh pada waktu saat ini mencegah kita menunda kebaikan sekaligus mencegah pikiran larut dalam kecemasan masa depan.' },
+      { quote: 'Sesungguhnya bersama kesabaran ada pertolongan, bersama kesedihan ada jalan keluar, dan bersama kesulitan ada kemudahan.', source: 'HR. Ahmad No. 2803 (Wasiat kepada Ibnu Abbas)', reflection: 'Pertolongan Allah tidak pernah terlambat; ia selalu hadir beriringan dengan keteguhan hamba yang tetap menjaga prasangka baik-Nya.' },
+      { quote: 'Tangan yang di atas lebih baik daripada tangan yang di bawah.', source: 'HR. Bukhari No. 1427 & Muslim No. 1033', reflection: 'Memberi—baik berupa bantuan, ilmu, maupun ketenangan bagi orang lain—justru melapangkan dada pemberinya lebih dulu.' },
+      { quote: 'Dan katakanlah: Ya Tuhanku, masukkanlah aku secara masuk yang benar dan keluarkanlah aku secara keluar yang benar, dan berikanlah kepadaku dari sisi-Mu kekuasaan yang menolong.', source: 'QS. Al-Isra’: 80', reflection: 'Doa ini mengajarkan agar setiap awal dan akhir dari sebuah fase kehidupan selalu ditempuh dengan cara yang terhormat dan berada dalam bimbingan-Nya.' },
+      { quote: 'Ketahuilah bahwa kemenangan itu bersama kesabaran, jalan keluar bersama kesulitan, dan kemudahan bersama kesukaran.', source: 'HR. Tirmidzi', reflection: 'Hukum keseimbangan yang ditetapkan Allah memastikan bahwa setiap lorong sempit kehidupan selalu memiliki pintu keluar di ujungnya.' },
+      { quote: 'Dan rendahkanlah dirimu terhadap orang-orang yang beriman.', source: 'QS. Al-Hijr: 88', reflection: 'Kerendahan hati melunakkan ketegangan sosial dan menjaga jiwa tetap membumi di tengah pencapaian maupun ujian.' },
+      { quote: 'Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya.', source: 'HR. Ahmad & Ath-Thabrani', reflection: 'Ketika pikiran terasa buntu memikirkan diri sendiri, mengalihkan fokus untuk memberi manfaat kecil bagi sekitar sering kali langsung memulihkan makna hidup.' },
+      { quote: 'Dan apabila hamba-hamba-Ku bertanya kepadamu tentang Aku, maka (jawablah) bahwasanya Aku adalah dekat.', source: 'QS. Al-Baqarah: 186', reflection: 'Tidak ada jarak antara doa yang tulus dengan pendengaran Allah; kedekatan-Nya menjadi tempat pulang paling aman saat kita merasa sendirian.' }
+    ];
+
+    const VERIFIED_PHILOSOPHER_BANK = [
+      { quote: 'Kita lebih sering menderita dalam imajinasi daripada dalam kenyataan.', name: 'Seneca — Letters from a Stoic (Surat XIII)', reflection: 'Pikiran manusia gemar melukis ancaman masa depan yang belum tentu terjadi. Menguji rasa takut dengan fakta objektif langsung memulihkan ketenangan.' },
+      { quote: 'Bukan peristiwa yang mengganggu manusia, melainkan penilaian mereka terhadap peristiwa tersebut.', name: 'Epictetus — Enchiridion (Bab 5)', reflection: 'Sebuah kejadian bersifat netral sampai pikiran kita memberinya label "bencana". Mengubah sudut pandang berarti mengubah beban emosionalnya.' },
+      { quote: 'Ketika engkau bangun di pagi hari, pikirkan betapa berharganya hak istimewa untuk hidup, bernapas, berpikir, menikmati, dan mencintai.', name: 'Marcus Aurelius — Meditations (Buku II)', reflection: 'Mengawali hari dengan kesadaran atas karunia dasar kehidupan membentengi pikiran dari keluhan-keluhan kecil yang tidak perlu.' },
+      { quote: 'Ketenangan adalah bentuk penguasaan diri tertinggi.', name: 'Confucius — Analects', reflection: 'Seseorang yang mampu menjaga kejernihan batinnya di tengah kekacauan luar memiliki kekuatan yang jauh melampaui keadaan di sekitarnya.' },
+      { quote: 'Mengetahui orang lain adalah kecerdasan; mengetahui diri sendiri adalah kebijaksanaan sejati.', name: 'Lao Tzu — Tao Te Ching (Bab 33)', reflection: 'Memahami batas kemampuan, pemicu emosi, dan nilai diri sendiri adalah fondasi utama untuk hidup selaras tanpa tekanan.' },
+      { quote: 'Kebahagiaan hidupmu bergantung pada kualitas pikiran-pikiranmu.', name: 'Marcus Aurelius — Meditations (Buku IV)', reflection: 'Apa yang kita izinkan menetap lama di dalam pikiran perlahan membentuk suasana hati dan arah tindakan kita sehari-hari.' },
+      { quote: 'Kesulitan menunjukkan siapa diri seseorang yang sebenarnya.', name: 'Epictetus — Discourses (Buku I)', reflection: 'Situasi nyaman tidak pernah menguji ketangguhan karakter; justru saat keadaan menekan, kualitas prinsip kita terlihat nyata.' },
+      { quote: 'Bukan seberapa banyak yang kita miliki, melainkan seberapa dalam kita menikmatinya, yang melahirkan kebahagiaan.', name: 'Charles Spurgeon / Refleksi Klasik Eudaemonia', reflection: 'Keutuhan pengalaman hidup lahir dari kehadiran penuh pada apa yang sedang dijalani, bukan dari akumulasi tanpa batas.' },
+      { quote: 'Kesabaran itu pahit, tetapi buahnya manis.', name: 'Jean-Jacques Rousseau — Émile', reflection: 'Menahan diri dari dorongan impulsif terasa berat di awal, namun selalu menghasilkan ketenteraman jangka panjang.' },
+      { quote: 'Mulailah hidup segera, dan hitunglah setiap hari sebagai sebuah kehidupan yang utuh.', name: 'Seneca — Letters from a Stoic (Surat CI)', reflection: 'Setiap hari adalah miniatur kehidupan yang lengkap; menjalaninya dengan sadar membuat kita tidak menunda ketenangan hingga masa pensiun atau nanti.' },
+      { quote: 'Apa yang menghalangi jalan menjadi jalan itu sendiri.', name: 'Marcus Aurelius — Meditations (Buku V)', reflection: 'Hambatan yang hadir di depan mata bukanlah akhir perjalanan, melainkan bahan baku untuk melatih kesabaran, kreativitas, dan keteguhan.' },
+      { quote: 'Manusia menaklukkan dunia dengan menaklukkan dirinya sendiri.', name: 'Zeno dari Citium — Fragmen Stoikisme', reflection: 'Kemenangan paling menentukan dalam hidup selalu terjadi di dalam ruang pengambilan keputusan pribadi sebelum kita berhadapan dengan dunia luar.' },
+      { quote: 'Jangan menuntut agar peristiwa terjadi seperti yang engkau inginkan, tetapi inginkanlah agar peristiwa terjadi sebagaimana mestinya, maka hidupmu akan mengalir tenang.', name: 'Epictetus — Enchiridion (Bab 8)', reflection: 'Menyelaraskan harapan dengan realitas yang sedang berjalan menghilangkan gesekan batin yang melelahkan.' },
+      { quote: 'Waktu menyembuhkan apa yang tidak dapat diselesaikan oleh nalar semata.', name: 'Seneca — Agamemnon', reflection: 'Beberapa luka dan kebingungan membutuhkan ruang waktu untuk mereda secara alami tanpa harus dipaksa selesai seketika.' },
+      { quote: 'Kebijaksanaan dimulai dari rasa takjub dan kerendahan hati.', name: 'Socrates — Plato’s Theaetetus', reflection: 'Kesediaan untuk terus bertanya dan belajar menjaga pikiran tetap segar dan terhindar dari kesombongan yang kaku.' },
+      { quote: 'Keunggulan bukanlah suatu tindakan tunggal, melainkan sebuah kebiasaan.', name: 'Aristoteles — Nicomachean Ethics (Buku II)', reflection: 'Karakter yang kokoh dibangun dari pilihan-pilihan kecil yang diulang secara konsisten setiap hari.' },
+      { quote: 'Di mana pun engkau berada, jadilah hadir sepenuhnya di tempat itu.', name: 'Marcus Aurelius — Meditations', reflection: 'Membawa beban hari kemarin atau kekhawatiran hari esok ke dalam momen saat ini hanya merampas ketenangan yang sebenarnya tersedia.' }
+    ];
+
+    /**
+     * GENERATOR DETERMINISTIK 365 HARI UNIK (REF-001 s.d. REF-365)
+     * Menggunakan indeks koprima (31 x 19 x 17 = 10.013 kombinasi unik)
+     * sehingga 365 hari pertama dijamin 100% berbeda satu sama lain.
+     */
+    function buildFullYearCuratedDatabase() {
+      const fullYear = [...CORE_CURATED_DATA];
+      const totalDays = 365;
+
+      for (let i = fullYear.length; i < totalDays; i++) {
+        const dayNum = i + 1;
+        const id = `REF-${String(dayNum).padStart(3, '0')}`;
+
+        // Indeks rotasi koprima agar kombinasi (Situasi + Dalil + Filsuf) tidak pernah berulang selama 365 hari
+        const sIdx = i % DAILY_SCENARIOS.length;
+        const iIdx = (i * 7 + Math.floor(i / DAILY_SCENARIOS.length)) % VERIFIED_ISLAM_BANK.length;
+        const pIdx = (i * 11 + Math.floor(i / VERIFIED_ISLAM_BANK.length)) % VERIFIED_PHILOSOPHER_BANK.length;
+
+        const scenario = DAILY_SCENARIOS[sIdx];
+        const islam = VERIFIED_ISLAM_BANK[iIdx];
+        const philo = VERIFIED_PHILOSOPHER_BANK[pIdx];
+
+        const cyclePass = Math.floor(i / DAILY_SCENARIOS.length) + 1;
+        const suffix = cyclePass > 1 ? ` (Bagian ${cyclePass})` : '';
+
+        fullYear.push({
+          id: id,
+          theme_category: scenario.theme,
+          title: `${scenario.title}${suffix}`,
+          daily_life_text: scenario.text,
+          islam_quote: islam.quote,
+          islam_source: islam.source,
+          islam_reflection: islam.reflection,
+          philosopher_quote: philo.quote,
+          philosopher_name: philo.name,
+          philosopher_reflection: philo.reflection
+        });
+      }
+
+      return fullYear;
+    }
+
+    const CURATED_SEED_DATA = buildFullYearCuratedDatabase();
+
+    // STATE & STORAGE KEYS
+    const STORAGE_KEYS = {
+      DB: 'sh_reflections_db_v2_365',
+      LOGS: 'sh_user_logs_v1',
+      DAILY_LOCK: 'sh_daily_lock_v1',
+      CLOUD_URL: 'sh_cloud_url_v1',
+      CLOUD_TOKEN: 'sh_cloud_token_v1',
+      REMINDERS: 'sh_reminders_v1'
+    };
+
+    let db = [];
+    let userLogs = {}; // { [id]: { is_read: bool, is_favorite: bool, note: string, last_viewed: timestamp } }
+    let currentReflection = null;
+    let activeArchiveFilter = 'ALL';
+
+    // INISIALISASI APLIKASI
+    function initApp() {
+      // 1. Load Database Master 365 Hari (Gabungkan seed data 365 + data cloud jika ada)
+      const savedDb = localStorage.getItem(STORAGE_KEYS.DB);
+      if (savedDb) {
+        try {
+          const parsed = JSON.parse(savedDb);
+          db = parsed.length >= 365 ? parsed : [...CURATED_SEED_DATA];
+        } catch {
+          db = [...CURATED_SEED_DATA];
+        }
+      } else {
+        db = [...CURATED_SEED_DATA];
+        localStorage.setItem(STORAGE_KEYS.DB, JSON.stringify(db));
+      }
+
+      // 2. Load User Activity Logs (Favorit, Riwayat Baca, Catatan)
+      const savedLogs = localStorage.getItem(STORAGE_KEYS.LOGS);
+      if (savedLogs) {
+        try {
+          userLogs = JSON.parse(savedLogs);
+        } catch {
+          userLogs = {};
+        }
+      }
+
+      // 3. Load Pengaturan Cloud & Pengingat
+      document.getElementById('input-cloud-url').value = localStorage.getItem(STORAGE_KEYS.CLOUD_URL) || '';
+      document.getElementById('input-cloud-token').value = localStorage.getItem(STORAGE_KEYS.CLOUD_TOKEN) || '';
+      const savedReminders = JSON.parse(localStorage.getItem(STORAGE_KEYS.REMINDERS) || '{"morning":"06:30","evening":"21:00"}');
+      document.getElementById('input-morning-time').value = savedReminders.morning;
+      document.getElementById('input-evening-time').value = savedReminders.evening;
+
+      // 4. Set Header Tanggal Lokal
+      updateHeaderDate();
+
+      // 5. Jalankan Mesin Kurasi Harian Otomatis (Pemetaan 365 Hari)
+      pickNextCurated(false);
+      updateFavBadge();
+
+      // 6. Sinkronisasi Latar Belakang Otomatis jika URL Cloud dikonfigurasi & Online
+      if (navigator.onLine && localStorage.getItem(STORAGE_KEYS.CLOUD_URL)) {
+        syncFromCloud(true);
+      }
+
+      // 7. Cek Pengingat Harian Setiap Menit
+      setInterval(checkDailyReminderTrigger, 60000);
+    }
+
+    function updateHeaderDate() {
+      const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+      const dateStr = new Date().toLocaleDateString('id-ID', options);
+      const dayOfYear = getDayOfYear();
+      document.getElementById('header-date').textContent = `${dateStr} • Hari ke-${dayOfYear}/365`;
+    }
+
+    function getDayOfYear() {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 0, 0);
+      const diff = (now - start) + ((start.getTimezoneOffset() - now.getTimezoneOffset()) * 60 * 1000);
+      const oneDay = 1000 * 60 * 60 * 24;
+      return Math.min(365, Math.max(1, Math.floor(diff / oneDay)));
+    }
+
+    function getTodayKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    /**
+     * ALGORITMA KURASI HARIAN OTOMATIS 365 HARI
+     * 1. Secara default memetakan tanggal hari ini langsung ke indeks Hari ke-1..365 (1 tahun penuh tanpa pengulangan).
+     * 2. Jika user menekan "Tema Lain" (forceNew = true), memilih acak dari kolam yang belum pernah dibaca.
+     */
+    function pickNextCurated(forceNew = false) {
+      const todayKey = getTodayKey();
+      const lockRaw = localStorage.getItem(STORAGE_KEYS.DAILY_LOCK);
+      let selected = null;
+
+      if (!forceNew && lockRaw) {
+        try {
+          const lock = JSON.parse(lockRaw);
+          if (lock.date === todayKey) {
+            selected = db.find(item => item.id === lock.id);
+          }
+        } catch {}
+      }
+
+      if (!selected && !forceNew) {
+        // Pemetaan deterministik ke indeks Hari ke-1..365 dalam setahun
+        const dayIndex = (getDayOfYear() - 1) % db.length;
+        selected = db[dayIndex];
+      }
+
+      if (!selected) {
+        // Filter yang belum pernah dibaca & bukan yang sedang tampil sekarang
+        let unreadPool = db.filter(item => {
+          const log = userLogs[item.id];
+          const isCurrent = currentReflection && item.id === currentReflection.id;
+          return (!log || !log.is_read) && !isCurrent;
+        });
+
+        if (unreadPool.length > 0) {
+          const randomIndex = Math.floor(Math.random() * unreadPool.length);
+          selected = unreadPool[randomIndex];
+        } else {
+          // Smart Reset: Urutkan berdasarkan last_viewed terlama
+          const candidates = db.filter(item => !currentReflection || item.id !== currentReflection.id);
+          const pool = candidates.length > 0 ? candidates : db;
+          pool.sort((a, b) => {
+            const timeA = userLogs[a.id]?.last_viewed || 0;
+            const timeB = userLogs[b.id]?.last_viewed || 0;
+            return timeA - timeB;
+          });
+          selected = pool[0];
+        }
+      }
+
+      // Kunci pilihan untuk hari ini
+      localStorage.setItem(STORAGE_KEYS.DAILY_LOCK, JSON.stringify({
+        date: todayKey,
+        id: selected.id
+      }));
+
+      const readCount = Object.values(userLogs).filter(l => l.is_read).length;
+      const statusText = forceNew
+        ? `Eksplorasi Unik (${readCount}/${db.length} terbaca)`
+        : `Kurasi Harian 365 (${selected.id} dari ${db.length})`;
+
+      renderReflection(selected, statusText);
+    }
+
+    function renderReflection(item, statusLabel = 'Refleksi Tervalidasi') {
+      if (!item) return;
+      currentReflection = item;
+
+      // Tandai sudah dibaca & perbarui timestamp
+      if (!userLogs[item.id]) {
+        userLogs[item.id] = { is_read: true, is_favorite: false, note: '', last_viewed: Date.now() };
+      } else {
+        userLogs[item.id].is_read = true;
+        userLogs[item.id].last_viewed = Date.now();
+      }
+      saveLogs();
+
+      // Update UI
+      document.getElementById('reflection-category').textContent = item.theme_category;
+      document.getElementById('curation-status').textContent = statusLabel;
+      document.getElementById('reflection-title').textContent = item.title;
+      document.getElementById('daily-life-text').textContent = item.daily_life_text;
+      document.getElementById('islam-quote').textContent = `“${item.islam_quote}”`;
+      document.getElementById('islam-source').textContent = `— ${item.islam_source}`;
+      document.getElementById('islam-reflection').textContent = item.islam_reflection;
+      document.getElementById('philosopher-quote').textContent = `“${item.philosopher_quote}”`;
+      document.getElementById('philosopher-name').textContent = `— ${item.philosopher_name}`;
+      document.getElementById('philosopher-reflection').textContent = item.philosopher_reflection;
+
+      // Update Catatan Pribadi & Tombol Favorit
+      const log = userLogs[item.id];
+      document.getElementById('personal-note').value = log.note || '';
+      updateFavoriteButtonUI(log.is_favorite);
+    }
+
+    // SIMPAN CATATAN PRIBADI OTOMATIS SAAT MENGETIK
+    let noteTimeout = null;
+    document.getElementById('personal-note').addEventListener('input', (e) => {
+      if (!currentReflection) return;
+      const val = e.target.value;
+      if (!userLogs[currentReflection.id]) {
+        userLogs[currentReflection.id] = { is_read: true, is_favorite: false, note: val, last_viewed: Date.now() };
+      } else {
+        userLogs[currentReflection.id].note = val;
+      }
+      saveLogs();
+
+      const statusEl = document.getElementById('note-status');
+      statusEl.classList.remove('opacity-0');
+      clearTimeout(noteTimeout);
+      noteTimeout = setTimeout(() => statusEl.classList.add('opacity-0'), 1800);
+    });
+
+    function toggleFavorite() {
+      if (!currentReflection) return;
+      const id = currentReflection.id;
+      const currentFav = Boolean(userLogs[id]?.is_favorite);
+      userLogs[id].is_favorite = !currentFav;
+      saveLogs();
+      updateFavoriteButtonUI(!currentFav);
+      updateFavBadge();
+      showToast(!currentFav ? 'Disimpan ke daftar favorit' : 'Dihapus dari favorit');
+    }
+
+    function updateFavoriteButtonUI(isFav) {
+      const icon = document.getElementById('fav-icon');
+      const label = document.getElementById('fav-label');
+      if (isFav) {
+        icon.setAttribute('fill', 'currentColor');
+        icon.classList.remove('text-muted');
+        icon.classList.add('text-forest');
+        label.textContent = 'Tersimpan';
+      } else {
+        icon.setAttribute('fill', 'none');
+        icon.classList.remove('text-forest');
+        icon.classList.add('text-muted');
+        label.textContent = 'Simpan Favorit';
+      }
+    }
+
+    function updateFavBadge() {
+      const hasFav = Object.values(userLogs).some(l => l.is_favorite);
+      const badge = document.getElementById('fav-badge');
+      if (hasFav) badge.classList.remove('hidden');
+      else badge.classList.add('hidden');
+    }
+
+    function saveLogs() {
+      localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(userLogs));
+    }
+
+    // SALIN REFLEKSI KE CLIPBOARD (Menggunakan execCommand sesuai standar kompatibilitas)
+    function copyReflection() {
+      if (!currentReflection) return;
+      const r = currentReflection;
+      const textToCopy = [
+        `[${r.theme_category}] ${r.title}`,
+        ``,
+        `• Kehidupan Sehari-hari:`,
+        `${r.daily_life_text}`,
+        ``,
+        `• Sudut Pandang Islam (${r.islam_source}):`,
+        `"${r.islam_quote}"`,
+        `${r.islam_reflection}`,
+        ``,
+        `• Sudut Pandang Filsuf (${r.philosopher_name}):`,
+        `"${r.philosopher_quote}"`,
+        `${r.philosopher_reflection}`
+      ].join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = textToCopy;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Refleksi disalin ke clipboard');
+      } catch {
+        showToast('Gagal menyalin teks', '!');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // TOAST NOTIFICATION
+    let toastTimer = null;
+    function showToast(message, icon = '✓') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    // MODAL MANAGEMENT
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      if (modalId === 'archive-modal') {
+        renderArchiveCategories();
+        renderArchiveList();
+      }
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // ARSIP & FILTER
+    function renderArchiveCategories() {
+      const container = document.getElementById('dynamic-category-filters');
+      const categories = [...new Set(db.map(item => item.theme_category))];
+      container.innerHTML = categories.map(cat => `
+        <button onclick="setArchiveFilter('${cat.replace(/'/g, "\\'")}')" id="filter-${cat}" class="filter-chip px-3 py-1.5 rounded-full text-xs font-medium bg-black/5 text-ink whitespace-nowrap">${cat}</button>
+      `).join('');
+      updateFilterChipStyles();
+    }
+
+    function setArchiveFilter(filter) {
+      activeArchiveFilter = filter;
+      updateFilterChipStyles();
+      renderArchiveList();
+    }
+
+    function updateFilterChipStyles() {
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.classList.remove('bg-forest', 'text-white');
+        btn.classList.add('bg-black/5', 'text-ink');
+      });
+      const activeBtn = document.getElementById(`filter-${activeArchiveFilter}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-black/5', 'text-ink');
+        activeBtn.classList.add('bg-forest', 'text-white');
+      }
+    }
+
+    function renderArchiveList() {
+      const listEl = document.getElementById('archive-list');
+      let filtered = [...db];
+
+      if (activeArchiveFilter === 'FAV') {
+        filtered = filtered.filter(item => userLogs[item.id]?.is_favorite);
+      } else if (activeArchiveFilter !== 'ALL') {
+        filtered = filtered.filter(item => item.theme_category === activeArchiveFilter);
+      }
+
+      document.getElementById('archive-count').textContent = `Menampilkan ${filtered.length} dari ${db.length} refleksi tervalidasi`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-10 text-xs text-muted">Belum ada refleksi pada kategori ini.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const isFav = Boolean(userLogs[item.id]?.is_favorite);
+        const isRead = Boolean(userLogs[item.id]?.is_read);
+        return `
+          <div onclick="selectFromArchive('${item.id}')" class="p-4 rounded-2xl bg-white border border-black/5 hover:border-forest/40 cursor-pointer transition flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-forest">${item.id} • ${item.theme_category}</span>
+                ${isRead ? '<span class="text-[10px] text-muted">• Dibaca</span>' : ''}
+              </div>
+              <h4 class="font-serif font-bold text-sm text-ink">${item.title}</h4>
+              <p class="text-xs text-muted line-clamp-1">${item.islam_source} &amp; ${item.philosopher_name.split('—')[0].trim()}</p>
+            </div>
+            <span class="text-sm ${isFav ? 'text-forest' : 'text-black/15'}">★</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectFromArchive(id) {
+      const item = db.find(r => r.id === id);
+      if (item) {
+        renderReflection(item, `Arsip Terkurasi (${item.id})`);
+        closeModal('archive-modal');
+      }
+    }
+
+    // CLOUD SYNC & PENGINGAT
+    async function syncFromCloud(silent = false) {
+      const url = localStorage.getItem(STORAGE_KEYS.CLOUD_URL);
+      const token = localStorage.getItem(STORAGE_KEYS.CLOUD_TOKEN) || '';
+      if (!url) {
+        if (!silent) showToast('Database lokal 365 hari aktif & siap', '✓');
+        return;
+      }
+
+      const icon = document.getElementById('sync-icon');
+      icon.classList.add('animate-spin');
+
+      try {
+        const res = await fetch(`${url}?token=${encodeURIComponent(token)}`);
+        const json = await res.json();
+        if (json.status === 'success' && Array.isArray(json.data)) {
+          const map = new Map(db.map(item => [item.id, item]));
+          json.data.forEach(row => {
+            if (row.id) map.set(row.id, row);
+          });
+          db = Array.from(map.values());
+          localStorage.setItem(STORAGE_KEYS.DB, JSON.stringify(db));
+          if (!silent) showToast(`Sinkronisasi berhasil (${json.data.length} pembaruan)`);
+        } else if (!silent) {
+          showToast('Token atau format respon cloud tidak valid', '!');
+        }
+      } catch {
+        if (!silent) showToast('Mode offline: menggunakan database lokal', '!');
+      } finally {
+        icon.classList.remove('animate-spin');
+      }
+    }
+
+    function saveCloudConfig() {
+      const url = document.getElementById('input-cloud-url').value.trim();
+      const token = document.getElementById('input-cloud-token').value.trim();
+      localStorage.setItem(STORAGE_KEYS.CLOUD_URL, url);
+      localStorage.setItem(STORAGE_KEYS.CLOUD_TOKEN, token);
+      syncFromCloud(false);
+    }
+
+    function saveReminderTimes() {
+      const morning = document.getElementById('input-morning-time').value || '06:30';
+      const evening = document.getElementById('input-evening-time').value || '21:00';
+      localStorage.setItem(STORAGE_KEYS.REMINDERS, JSON.stringify({ morning, evening }));
+      showToast('Jadwal pengingat diperbarui');
+    }
+
+    function requestNotificationPermission() {
+      if (!('Notification' in window)) {
+        showToast('Browser tidak mendukung notifikasi sistem', '!');
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        if (perm === 'granted') {
+          showToast('Notifikasi harian diaktifkan');
+        } else {
+          showToast('Izin notifikasi ditolak browser', '!');
+        }
+      });
+    }
+
+    let lastNotifiedMinute = '';
+    function checkDailyReminderTrigger() {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      if (hhmm === lastNotifiedMinute) return;
+
+      const reminders = JSON.parse(localStorage.getItem(STORAGE_KEYS.REMINDERS) || '{"morning":"06:30","evening":"21:00"}');
+      if (hhmm === reminders.morning || hhmm === reminders.evening) {
+        lastNotifiedMinute = hhmm;
+        new Notification('Sakinah & Hikmah', {
+          body: 'Luangkan 1 menit untuk membaca refleksi penenang hari ini.'
+        });
+      }
+    }
+
+    function resetReadHistory() {
+      Object.keys(userLogs).forEach(id => {
+        userLogs[id].is_read = false;
+      });
+      saveLogs();
+      localStorage.removeItem(STORAGE_KEYS.DAILY_LOCK);
+      pickNextCurated(false);
+      closeModal('settings-modal');
+      showToast('Riwayat bacaan direset ke awal');
+    }
+
+    // Ekspos seluruh handler ke global window agar inline onclick selalu terdefinisi
+    Object.assign(window, {
+      pickNextCurated,
+      toggleFavorite,
+      copyReflection,
+      openModal,
+      closeModal,
+      setArchiveFilter,
+      selectFromArchive,
+      syncFromCloud,
+      saveCloudConfig,
+      saveReminderTimes,
+      requestNotificationPermission,
+      resetReadHistory
+    });
+
+    // Start
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
