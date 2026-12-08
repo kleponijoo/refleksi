@@ -1,7 +1,7 @@
 {
-  "id": "sakinah-hikmah-app",
-  "name": "Sakinah & Hikmah — Refleksi Harian",
-  "short_name": "Sakinah Hikmah",
+  "id": "daily-mind-reflection-app",
+  "name": "Daily Mind Reflection — Refleksi Harian",
+  "short_name": "Daily Mind Reflection",
   "description": "Aplikasi refleksi harian penenang jiwa dari sudut pandang kehidupan sehari-hari, Islam, dan filsafat.",
   "start_url": "index.html",
   "scope": "./",
