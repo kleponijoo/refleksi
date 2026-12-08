@@ -1,25 +1,26 @@
 {
+  "id": "sakinah-hikmah-app",
   "name": "Sakinah & Hikmah — Refleksi Harian",
   "short_name": "Sakinah Hikmah",
   "description": "Aplikasi refleksi harian penenang jiwa dari sudut pandang kehidupan sehari-hari, Islam, dan filsafat.",
-  "start_url": "./index.html",
+  "start_url": "index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#F9F8F6",
-  "theme_color": "#3A6B5C",
+  "theme_color": "#132238",
   "icons": [
     {
-      "src": "https://placehold.co/192x192/3A6B5C/F9F8F6.png?text=SH",
-      "sizes": "192x192",
+      "src": "icon.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://placehold.co/512x512/3A6B5C/F9F8F6.png?text=SH",
+      "src": "icon.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "maskable"
     }
   ]
 }
