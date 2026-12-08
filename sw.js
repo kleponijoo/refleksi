@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sakinah-hikmah-v2';
+const CACHE_NAME = 'daily-mind-reflection-v4';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
 
 self.addEventListener('install', (event) => {
