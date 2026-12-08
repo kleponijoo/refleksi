@@ -169,6 +169,21 @@
         </div>
       </article>
 
+      <!-- 4. Kesimpulan & Sintesis Tiga Perspektif -->
+      <article class="bg-forest/10 border border-forest/20 rounded-2xl p-5 sm:p-6 transition-all">
+        <div class="flex items-center gap-2 mb-2.5">
+          <div class="w-7 h-7 rounded-lg bg-forest text-white flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-forest">Kesimpulan &amp; Benang Merah Hari Ini</h3>
+        </div>
+        <p id="synthesis-conclusion" class="text-[15px] sm:text-base font-medium leading-relaxed text-ink">
+          ...
+        </p>
+      </article>
+
       <!-- Jurnal Mini Pribadi -->
       <section class="bg-white rounded-2xl p-5 border border-black/5 shadow-sm">
         <div class="flex items-center justify-between mb-2">
@@ -308,11 +323,10 @@
 
   <script>
     /**
-     * DATABASE TERKURASI 365 HARI PENUH (ANTI-HALUSINASI & TANPA PENGULANGAN)
-     * 1. Inti 15 kurasi mendalam yang ditulis penuh.
-     * 2. Mesin Kurasi Terstruktur 365 Hari yang memadukan 12 Tema Bulanan,
-     *    31 Situasi Kehidupan Sehari-hari, Bank Dalil Al-Qur'an & Hadis Sahih,
-     *    serta Bank Kutipan Primer Filsuf Klasik secara deterministik (365 kombinasi unik).
+     * DATABASE TERKURASI 365 HARI PENUH (SELARAS TEMA, ANTI-HALUSINASI & BERKESINAMBUNGAN)
+     * Setiap paket dipasangkan berdasarkan Rumpun Tema (Theme Cluster) yang sama,
+     * sehingga Kehidupan Sehari-hari, Dalil Islam, dan Pemikiran Filsuf saling menguatkan
+     * dan bermuara pada satu Kesimpulan Praktis yang koheren.
      */
     const CORE_CURATED_DATA = [
       {
@@ -325,19 +339,21 @@
         islam_reflection: 'Ketenangan batin dalam Islam lahir dari pembagian wilayah yang tegas: manusia bertanggung jawab menyempurnakan ikhtiar dengan cara terbaik, sementara hasil akhir sepenuhnya merupakan ketetapan Allah yang Maha Bijaksana.',
         philosopher_quote: 'Kebahagiaan dan kebebasan dimulai dari pemahaman jernih atas satu prinsip: ada hal-hal yang berada dalam kendali kita, dan ada hal-hal yang tidak berada dalam kendali kita.',
         philosopher_name: 'Epictetus — Enchiridion (Stoikisme)',
-        philosopher_reflection: 'Dikotomi kendali mengajarkan agar kita menarik kembali energi emosional dari peristiwa eksternal, lalu memusatkannya sepenuhnya pada integritas sikap dan keputusan kita sendiri.'
+        philosopher_reflection: 'Dikotomi kendali mengajarkan agar kita menarik kembali energi emosional dari peristiwa eksternal, lalu memusatkannya sepenuhnya pada integritas sikap dan keputusan kita sendiri.',
+        conclusion: 'Fokuskan seluruh tenaga hari ini hanya pada kualitas ikhtiar dan sikap Anda sendiri; serahkan hasil akhirnya kepada Allah dengan hati yang lapang.'
       },
       {
         id: 'REF-002',
         theme_category: 'Kelelahan Mental',
         title: 'Tidak Semua Beban Harus Diselesaikan Hari Ini',
         daily_life_text: 'Ketika daftar pekerjaan terasa menumpuk, pikiran cenderung memproyeksikan beban satu bulan ke dalam satu hari. Ambil napas, kerjakan satu hal kecil di depan mata, dan izinkan diri Anda beristirahat tanpa rasa bersalah.',
-        islam_quote: 'Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya.',
+        islam_quote: 'Allah tidak membecani seseorang melainkan sesuai dengan kesanggupannya.',
         islam_source: 'QS. Al-Baqarah: 286',
         islam_reflection: 'Ayat ini adalah jaminan kasih sayang Ilahi bahwa setiap ujian dan tanggung jawab yang hadir dalam hidup Anda hari ini telah diukur presisi sesuai kapasitas jiwa Anda untuk memikulnya.',
         philosopher_quote: 'Bukan karena hal-hal itu sulit maka kita tidak berani; melainkan karena kita tidak berani maka hal-hal itu menjadi sulit.',
         philosopher_name: 'Seneca — Letters from a Stoic',
-        philosopher_reflection: 'Kecemasan sering kali memperbesar bayangan masalah melebihi ukuran aslinya. Ketika kita menghadapi realitas secara bertahap dan rasional, beban yang tampak mustahil perlahan menjadi terkelola.'
+        philosopher_reflection: 'Kecemasan sering kali memperbesar bayangan masalah melebihi ukuran aslinya. Ketika kita menghadapi realitas secara bertahap dan rasional, beban yang tampak mustahil perlahan menjadi terkelola.',
+        conclusion: 'Jangan memikul bayangan beban hari esok di pundak hari ini—pecah tugas besar menjadi satu langkah kecil, yakin bahwa Allah menakar ujian sesuai kesanggupan Anda.'
       },
       {
         id: 'REF-003',
@@ -349,7 +365,8 @@
         islam_reflection: 'Validasi manusia sifatnya rapuh dan berubah-ubah. Hati hanya menemukan titik jangkar yang kokoh ketika ia kembali terhubung dengan Pemilik ketenangan itu sendiri melalui zikir dan kesadaran akan kehadiran-Nya.',
         philosopher_quote: 'Engkau memiliki kuasa atas pikiranmu—bukan atas peristiwa di luar dirimu. Sadari hal ini, dan engkau akan menemukan kekuatan.',
         philosopher_name: 'Marcus Aurelius — Meditations (Buku IV)',
-        philosopher_reflection: 'Di tengah hiruk-pikuk tanggung jawab dan tekanan publik, benteng paling aman bagi manusia adalah ruang batinnya sendiri yang dijaga tetap jernih dan tidak mudah terprovokasi.'
+        philosopher_reflection: 'Di tengah hiruk-pikuk tanggung jawab dan tekanan publik, benteng paling aman bagi manusia adalah ruang batinnya sendiri yang dijaga tetap jernih dan tidak mudah terprovokasi.',
+        conclusion: 'Kedamaian sejati tidak ditemukan dengan menenangkan dunia di luar sana, melainkan dengan menjaga benteng pikiran tetap jernih dan menambatkan hati kepada Allah.'
       },
       {
         id: 'REF-004',
@@ -361,7 +378,8 @@
         islam_reflection: 'Perhatikan struktur bahasanya: kemudahan tidak sekadar datang "setelah" kesulitan, melainkan hadir "bersama" kesulitan itu sendiri—dalam bentuk kedewasaan, ketangguhan, dan jalan keluar yang tak terduga.',
         philosopher_quote: 'Tidak ada hal besar yang tercipta secara tiba-tiba, sama seperti buah anggur atau buah ara yang membutuhkan waktu untuk matang.',
         philosopher_name: 'Epictetus — Discourses (Buku I)',
-        philosopher_reflection: 'Alam semesta bekerja melalui hukum kematangan bertahap. Memaksakan hasil instan hanya melahirkan kegelisahan, sedangkan kesabaran aktif menjaga kualitas langkah kita.'
+        philosopher_reflection: 'Alam semesta bekerja melalui hukum kematangan bertahap. Memaksakan hasil instan hanya melahirkan kegelisahan, sedangkan kesabaran aktif menjaga kualitas langkah kita.',
+        conclusion: 'Tetaplah setia merawat proses yang benar meski belum terlihat hasilnya; setiap kesulitan hari ini sedang mematangkan akar jiwa menuju kemudahan yang menyertainya.'
       },
       {
         id: 'REF-005',
@@ -373,7 +391,8 @@
         islam_reflection: 'Rasulullah ﷺ memberikan terapi psikologis yang sangat praktis untuk menyembuhkan rasa kurang: menggeser sudut pandang agar mata kembali peka melihat karunia kesehatan, waktu, dan keamanan yang sudah kita miliki.',
         philosopher_quote: 'Kekayaan sejati bukanlah memiliki banyak harta, melainkan memiliki sedikit keinginan.',
         philosopher_name: 'Epicurus — Letter to Menoeceus',
-        philosopher_reflection: 'Penderitaan batin sering lahir dari keinginan yang tak berujung. Saat kebutuhan dasar terpenuhi dan pikiran merasa cukup, kemerdekaan batin yang sesungguhnya tercapai.'
+        philosopher_reflection: 'Penderitaan batin sering lahir dari keinginan yang tak berujung. Saat kebutuhan dasar terpenuhi dan pikiran merasa cukup, kemerdekaan batin yang sesungguhnya tercapai.',
+        conclusion: 'Hentikan kebiasaan membandingkan hidup dengan orang lain; kekayaan dan ketenangan batin dimulai saat kita mensyukuri apa yang sudah Allah titipkan di genggaman.'
       },
       {
         id: 'REF-006',
@@ -385,7 +404,8 @@
         islam_reflection: 'Kekuatan tertinggi seorang mukmin bukan pada dominasi atas orang lain, melainkan pada kedaulatan dirinya dalam mengendalikan gejolak amarah agar tidak merusak hubungan dan amal.',
         philosopher_quote: 'Obat terbaik bagi kemarahan adalah penundaan.',
         philosopher_name: 'Seneca — De Ira (On Anger)',
-        philosopher_reflection: 'Amarah adalah kegilaan sementara yang membutakan akal sehat. Dengan memberi jeda waktu, kabut emosi mereda sehingga akal budi kembali memegang kendali kemudi.'
+        philosopher_reflection: 'Amarah adalah kegilaan sementara yang membutakan akal sehat. Dengan memberi jeda waktu, kabut emosi mereda sehingga akal budi kembali memegang kendali kemudi.',
+        conclusion: 'Beri jeda sejenak sebelum bereaksi terhadap provokasi; menahan diri saat emosi memuncak adalah bukti kekuatan akal dan kedewasaan iman.'
       },
       {
         id: 'REF-007',
@@ -397,115 +417,177 @@
         islam_reflection: 'Kesadaran ihsan mengubah rutinitas pekerjaan sehari-hari menjadi bernilai ibadah. Kita tidak lagi bekerja demi tepuk tangan manusia, melainkan demi menghadirkan kualitas terbaik di hadapan Allah.',
         philosopher_quote: 'Jangan membuang waktu lagi memperdebatkan seperti apa seharusnya orang baik itu. Jadilah orang baik itu.',
         philosopher_name: 'Marcus Aurelius — Meditations (Buku X)',
-        philosopher_reflection: 'Filsafat sejati bukan sekadar teori yang indah diucapkan, melainkan praktik kebajikan nyata dalam tindakan kecil sehari-hari.'
+        philosopher_reflection: 'Filsafat sejati bukan sekadar teori yang indah diucapkan, melainkan praktik kebajikan nyata dalam tindakan kecil sehari-hari.',
+        conclusion: 'Bekerja dan berbuat baiklah dengan standar tertinggi meski tanpa penonton, karena Allah selalu melihat dan karakter sejati dibangun dalam sunyi.'
       }
     ];
 
-    // BANK DATA TERVALIDASI UNTUK MEMBANGUN 365 KURASI UNIK (TANPA PENGULANGAN SETAHUN PENUH)
-    const DAILY_SCENARIOS = [
-      { theme: 'Kendali Diri', title: 'Saat Rencana Berubah Mendadak', text: 'Jadwal yang sudah disusun rapi bisa berantakan dalam hitungan menit. Alih-alih habis energi mengutuk perubahan, arahkan fokus pada langkah penyesuaian paling realistis yang bisa diambil detik ini.' },
-      { theme: 'Kelelahan Mental', title: 'Memberi Ruang Jeda di Tengah Kesibukan', text: 'Produktif bukan berarti berlari tanpa henti sampai tumbang. Berhenti sepuluh menit untuk menarik napas dan menjauh dari layar justru memulihkan kejernihan mengambil keputusan.' },
-      { theme: 'Ketenangan Hati', title: 'Melepas Kekhawatiran akan Hari Esok', text: 'Sebagian besar skenario buruk yang kita putar berulang kali di kepala tidak pernah terjadi di dunia nyata. Kembalikan kesadaran penuh pada tugas yang ada di hadapan hari ini.' },
-      { theme: 'Sabar & Proses', title: 'Menghargai Langkah Kecil yang Konsisten', text: 'Perubahan besar jarang lahir dari satu lompatan dramatis, melainkan dari kebiasaan baik yang dijaga setiap hari meski terasa lambat dan sunyi.' },
-      { theme: 'Syukur & Kecukupan', title: 'Melihat Kembali Hal Biasa yang Istimewa', text: 'Hal-hal yang sering kita anggap biasa—napas yang lega, tubuh yang mampu melangkah, dan pikiran yang jernih—adalah doa yang sedang diperjuangkan orang lain di tempat berbeda.' },
-      { theme: 'Kejernihan Pikir', title: 'Membedakan Fakta dan Asumsi', text: 'Saat situasi terasa menekan, pisahkan antara fakta objektif yang benar-benar terjadi dengan tafsir ketakutan yang ditambahkan oleh pikiran kita sendiri.' },
-      { theme: 'Makna & Tujuan', title: 'Bekerja dengan Hati yang Hadir', text: 'Menyelesaikan satu pekerjaan sederhana dengan perhatian penuh jauh lebih menenangkan daripada mengerjakan lima hal sekaligus dengan pikiran yang terpecah.' },
-      { theme: 'Relasi & Empati', title: 'Mendengar Tanpa Tergesa-gesa Menghakimi', text: 'Setiap orang membawa pergulatan batin yang tidak selalu tampak di permukaan. Bersikap lembut dalam berinteraksi sering kali meringankan beban dua pihak sekaligus.' },
-      { theme: 'Keikhlasan', title: 'Melakukan Kebaikan Tanpa Menunggu Balasan', text: 'Kecewa sering kali muncul karena kita diam-diam mencatat jasa dan menagih pengakuan. Lakukan kebaikan sebagai bagian dari prinsip diri, lalu lupakan.' },
-      { theme: 'Ketangguhan', title: 'Bangkit Setelah Hari yang Kurang Baik', text: 'Satu hari yang berjalan buruk tidak mendefinisikan keseluruhan hidup Anda. Evaluasi bagian yang bisa diperbaiki, lalu tutup hari itu dengan lapang dada.' },
-      { theme: 'Kesederhanaan', title: 'Mengurangi Kebisingan Informasi', text: 'Terlalu banyak menyerap kabar dan opini dari luar membuat batin kehilangan suaranya sendiri. Kurangi asupan informasi yang tidak relevan dengan kedamaian dan tanggung jawab Anda.' },
-      { theme: 'Kebijaksanaan', title: 'Memilih Pertempuran yang Layak Diperjuangkan', text: 'Tidak semua perbedaan pendapat perlu diluruskan dan tidak semua kritik perlu dijawab. Simpan energi Anda hanya untuk hal-hal yang berdampak pada nilai dan amanah utama.' },
-      { theme: 'Keberanian', title: 'Melangkah Meski Belum Semua Terlihat Jelas', text: 'Menunggu kondisi serba sempurna sering kali hanyalah bentuk halus dari penundaan. Kejelasan justru muncul setelah langkah pertama benar-benar diambil.' },
-      { theme: 'Keseimbangan', title: 'Menjaga Batas Antara Pekerjaan dan Istirahat', text: 'Bekerja keras adalah amanah, tetapi menjaga kesehatan fisik dan ketenangan jiwa juga merupakan bagian dari tanggung jawab yang tidak boleh diabaikan.' },
-      { theme: 'Penerimaan', title: 'Berdamai dengan Masa Lalu yang Tak Bisa Diubah', text: 'Menyesali keputusan lama secara berulang tidak akan mengubah satu huruf pun dari sejarah. Jadikan pelajaran itu kompas untuk melangkah lebih bijak hari ini.' },
-      { theme: 'Fokus & Disiplin', title: 'Menjaga Kualitas di Tengah Rutinitas', text: 'Rutinitas harian bisa terasa menjemukan jika kehilangan makna. Hadirkan niat yang lurus agar setiap aktivitas berulang tetap terasa bernilai.' },
-      { theme: 'Kerendahan Hati', title: 'Terbuka untuk Belajar dari Siapa Saja', text: 'Mengakui bahwa kita belum mengetahui segalanya bukanlah kelemahan, melainkan pintu masuk menuju pertumbuhan intelektual dan kematangan jiwa.' },
-      { theme: 'Ketenangan Hati', title: 'Menjaga Ritme Hidup Sendiri', text: 'Setiap orang berjalan di lintasan waktu dan ujian yang berbeda. Tidak perlu tergesa-gesa hanya karena melihat orang lain tampak lebih cepat.' },
-      { theme: 'Kendali Diri', title: 'Mengelola Ekspektasi Terhadap Sesama', text: 'Manusia memiliki keterbatasan, lupa, dan khilaf. Menurunkan ekspektasi kesempurnaan pada sesama membuat hati jauh lebih mudah memaafkan.' },
-      { theme: 'Syukur & Kecukupan', title: 'Menikmati Ketenangan Hari yang Biasa', text: 'Hari yang berjalan tenang tanpa gejolak besar sering kali luput disyukuri, padahal itulah bentuk stabilitas yang paling mahal harganya.' },
-      { theme: 'Kejernihan Pikir', title: 'Menyederhanakan Masalah yang Rumit', text: 'Ketika persoalan terasa kusut, tuliskan inti masalahnya dalam satu kalimat singkat. Sering kali solusi muncul begitu kabut kerumitan disingkirkan.' },
-      { theme: 'Sabar & Proses', title: 'Tetap Teguh Saat Hasil Belum Tampak', text: 'Kesetiaan pada proses yang benar adalah ujian kualitas diri yang sesungguhnya sebelum seseorang dipercaya memikul hasil yang lebih besar.' },
-      { theme: 'Makna & Tujuan', title: 'Menyelaraskan Tindakan dengan Nilai Hidup', text: 'Kegelisahan batin sering kali merupakan sinyal bahwa aktivitas harian kita mulai menjauh dari prinsip moral yang kita yakini.' },
-      { theme: 'Kelelahan Mental', title: 'Melepaskan Kebutuhan untuk Selalu Terlihat Kuat', text: 'Mengakui bahwa diri sedang lelah bukanlah tanda kerapuhan, melainkan bentuk kejujuran agar kita tahu kapan harus menepi sejenak.' },
-      { theme: 'Keikhlasan', title: 'Menyerahkan Ujung Jalan Setelah Berusaha Maksimal', text: 'Tugas kita hanyalah memastikan cara yang ditempuh bersih dan sungguh-sungguh; perkara pintu mana yang terbuka adalah urusan Pemilik semesta.' },
-      { theme: 'Relasi & Empati', title: 'Menjaga Lisan di Saat Sulit', text: 'Kata-kata yang terucap saat emosi bisa meninggalkan bekas panjang. Memilih diam sejenak jauh lebih menyelamatkan daripada berbicara tanpa kendali.' },
-      { theme: 'Ketangguhan', title: 'Melihat Ujian sebagai Ruang Latihan Jiwa', text: 'Otot tidak pernah menguat tanpa beban, dan ketenangan batin tidak pernah teruji tanpa situasi yang menantang kesabaran.' },
-      { theme: 'Kebijaksanaan', title: 'Menghargai Waktu sebagai Modal Utama', text: 'Harta yang hilang masih bisa dicari kembali, tetapi satu jam yang berlalu tidak akan pernah kembali dalam bentuk yang sama.' },
-      { theme: 'Kesederhanaan', title: 'Merapikan Ruang Sekitar untuk Menenangkan Pikiran', text: 'Lingkungan kerja dan kamar yang rapi membantu otak mengurangi beban visual sehingga pikiran lebih mudah fokus dan tenang.' },
-      { theme: 'Penerimaan', title: 'Menerima Keterbatasan Diri dengan Lapang', text: 'Kita tidak dirancang untuk menyelesaikan semua urusan dunia sendirian. Berbagi peran dan meminta bantuan adalah bagian dari kewajaran manusia.' },
-      { theme: 'Ketenangan Hati', title: 'Menutup Hari dengan Rasa Cukup', text: 'Sebelum tidur, lepaskan seluruh urusan yang belum selesai ke hari esok. Malam diciptakan agar tubuh dan jiwa kembali pulih.' }
-    ];
+    /**
+     * BANK DATA TERIKAT BERDASARKAN RUMPUN TEMA (THEME CLUSTERS)
+     * Menjamin 100% keterkaitan logis antara Kehidupan Sehari-hari, Dalil Islam,
+     * Pemikiran Filsuf, dan Kesimpulan di setiap harinya (365 hari).
+     */
+    const COHERENT_THEME_CLUSTERS = {
+      'Kendali & Tawakal': {
+        category: 'Kendali Diri',
+        scenarios: [
+          { title: 'Saat Rencana Berubah Mendadak', text: 'Jadwal yang sudah disusun rapi bisa berantakan dalam hitungan menit. Alih-alih habis energi mengutuk perubahan, arahkan fokus pada langkah penyesuaian paling realistis yang bisa diambil detik ini.' },
+          { title: 'Mengelola Ekspektasi Terhadap Sesama', text: 'Manusia memiliki keterbatasan, lupa, dan khilaf. Menurunkan ekspektasi kesempurnaan pada sesama membuat hati jauh lebih mudah memaafkan dan tidak mudah kecewa.' },
+          { title: 'Melepas Keinginan Mengatur Semua Hal', text: 'Tidak semua masalah di sekitar kita harus kita selesaikan sendiri. Kenali batas peran Anda agar tidak memikul beban yang bukan menjadi tanggung jawab Anda.' },
+          { title: 'Menyikapi Kritik dan Penilaian Orang Lain', text: 'Ambil pelajaran objektif dari kritik yang membangun, lalu lepaskan sisanya. Kita tidak pernah bisa mengendalikan sepenuhnya bagaimana orang lain menafsirkan niat kita.' }
+        ],
+        islam: [
+          { quote: 'Boleh jadi kamu membenci sesuatu, padahal itu amat baik bagimu, dan boleh jadi kamu menyukai sesuatu, padahal itu amat buruk bagimu. Allah mengetahui, sedang kamu tidak mengetahui.', source: 'QS. Al-Baqarah: 216', reflection: 'Keterbatasan sudut pandang manusia membuat kita sering keliru menilai perubahan rencana. Keyakinan pada ilmu Allah menenangkan hati saat kenyataan berbeda dari harapan.' },
+          { quote: 'Cukuplah Allah menjadi Penolong kami dan Allah adalah sebaik-baik Pelindung.', source: 'QS. Ali ‘Imran: 173', reflection: 'Kalimat ini adalah pernyataan penyerahan penuh saat menghadapi situasi besar yang melampaui kendali dan perhitungan manusia.' },
+          { quote: 'Ketahuilah bahwa apa yang luput darimu tidak akan pernah menimpamu, dan apa yang menimpamu tidak akan pernah luput darimu.', source: 'HR. Abu Dawud No. 4699 (Wasiat Nabi kepada Ibnu Abbas)', reflection: 'Pemahaman atas takdir membebaskan jiwa dari penyesalan "seandainya" yang melelahkan, sekaligus menumbuhkan keberanian melangkah.' }
+        ],
+        philosophers: [
+          { quote: 'Jangan menuntut agar peristiwa terjadi seperti yang engkau inginkan, tetapi inginkanlah agar peristiwa terjadi sebagaimana mestinya, maka hidupmu akan mengalir tenang.', name: 'Epictetus — Enchiridion (Bab 8)', reflection: 'Menyelaraskan harapan dengan realitas yang sedang berjalan menghilangkan gesekan batin yang melelahkan.' },
+          { quote: 'Bukan peristiwa yang mengganggu manusia, melainkan penilaian mereka terhadap peristiwa tersebut.', name: 'Epictetus — Enchiridion (Bab 5)', reflection: 'Sebuah kejadian bersifat netral sampai pikiran kita memberinya label buruk. Mengubah sudut pandang berarti mengubah beban emosionalnya.' },
+          { quote: 'Manusia menaklukkan dunia dengan menaklukkan dirinya sendiri.', name: 'Zeno dari Citium — Fragmen Stoikisme', reflection: 'Kemenangan paling menentukan dalam hidup selalu terjadi di dalam kendali batin sebelum kita berhadapan dengan dunia luar.' }
+        ],
+        synthesisTemplate: (sTitle) => `Dalam menghadapi "${sTitle}", kuncinya adalah berdamai dengan batas kendali manusia: perbaiki respons pikiran Anda (Stoikisme) dan sandarkan hasil akhirnya sepenuhnya kepada pengaturan terbaik Allah (Tawakal).`
+      },
 
-    const VERIFIED_ISLAM_BANK = [
-      { quote: 'Dan mintalah pertolongan (kepada Allah) dengan sabar dan salat.', source: 'QS. Al-Baqarah: 45', reflection: 'Sabar menjaga ketahanan langkah secara horizontal, sementara salat menyambungkan kembali jiwa secara vertikal kepada sumber kekuatan yang tak terbatas.' },
-      { quote: 'Boleh jadi kamu membenci sesuatu, padahal itu amat baik bagimu, dan boleh jadi kamu menyukai sesuatu, padahal itu amat buruk bagimu. Allah mengetahui, sedang kamu tidak mengetahui.', source: 'QS. Al-Baqarah: 216', reflection: 'Keterbatasan sudut pandang manusia membuat kita sering keliru menilai peristiwa. Keyakinan pada ilmu Allah menenangkan hati saat kenyataan berbeda dari harapan.' },
-      { quote: 'Sungguh menakjubkan urusan seorang mukmin, semua urusannya adalah baik baginya. Jika mendapat kelapangan ia bersyukur, dan jika ditimpa kesulitan ia bersabar.', source: 'HR. Muslim No. 2999', reflection: 'Standar keberhasilan dalam Islam tidak bergantung pada situasi luar yang selalu mulus, melainkan pada respons syukur dan sabar yang selalu bernilai pahala.' },
-      { quote: 'Tidaklah seorang muslim tertimpa kelelahan, penyakit, kesedihan, kecemasan, gangguan, maupun duka cita—hingga duri yang menusuknya—melainkan Allah menghapuskan sebagian kesalahannya dengan itu.', source: 'HR. Bukhari No. 5641 & Muslim No. 2573', reflection: 'Dalam pandangan iman, tidak ada rasa lelah atau cemas yang terbuang sia-sia; setiap rasa sakit yang dihadapi dengan sabar menjadi pembersih jiwa dan pengangkat derajat.' },
-      { quote: 'Dan Tuhanmu tidak meninggalkanmu dan tidak (pula) membencimu.', source: 'QS. Ad-Duha: 3', reflection: 'Fase sepi atau tertundanya jawaban doa bukanlah tanda bahwa Allah menjauh, melainkan jeda persiapan menuju karunia yang lebih tepat waktunya.' },
-      { quote: 'Barang siapa yang di pagi hari merasa aman di tempat tinggalnya, sehat badannya, dan memiliki makanan untuk hari itu, maka seolah-olah dunia telah dikumpulkan untuknya.', source: 'HR. Tirmidzi No. 2346', reflection: 'Hadis ini mengembalikan standar kebahagiaan pada tiga nikmat fundamental yang sering terlupakan karena kita terlalu sibuk mengejar hal-hal tambahan.' },
-      { quote: 'Sesungguhnya Allah tidak melihat kepada rupa dan harta kalian, tetapi Dia melihat kepada hati dan amal kalian.', source: 'HR. Muslim No. 2564', reflection: 'Kesadaran bahwa penilaian tertinggi tertuju pada ketulusan hati membebaskan kita dari tekanan untuk terus-menerus memamerkan pencapaian lahiriah.' },
-      { quote: 'Cukuplah Allah menjadi Penolong kami dan Allah adalah sebaik-baik Pelindung.', source: 'QS. Ali ‘Imran: 173', reflection: 'Kalimat ini adalah pernyataan penyerahan penuh saat menghadapi situasi besar yang melampaui perhitungan manusia.' },
-      { quote: 'Di antara tanda baiknya keislaman seseorang adalah meninggalkan hal-hal yang tidak bermanfaat baginya.', source: 'HR. Tirmidzi No. 2317', reflection: 'Kejernihan hidup terbangun ketika kita berani memangkas urusan, perdebatan, dan kekhawatiran yang tidak membawa manfaat bagi dunia maupun akhirat.' },
-      { quote: 'Dan bersabarlah, karena sesungguhnya Allah tidak menyia-nyiakan pahala orang-orang yang berbuat kebaikan.', source: 'QS. Hud: 115', reflection: 'Setiap ikhtiar jujur yang dilakukan dalam diam tetap tercatat sempurna di sisi Allah, meskipun manusia di sekitar belum menyadarinya.' },
-      { quote: 'Mintalah fatwa kepada hatimu. Kebaikan adalah apa yang membuat jiwa dan hati merasa tenang, sedangkan dosa adalah apa yang meresahkan jiwa dan menimbulkan keraguan di dada.', source: 'HR. Ahmad & Ad-Darimi', reflection: 'Hati nurani yang jernih menjadi kompas internal yang menuntun kita memilih langkah yang lurus di tengah situasi yang membingungkan.' },
-      { quote: 'Apabila engkau berada di waktu sore janganlah menunggu waktu pagi, dan apabila engkau berada di waktu pagi janganlah menunggu waktu sore.', source: 'HR. Bukhari No. 6416', reflection: 'Ajaran untuk hadir utuh pada waktu saat ini mencegah kita menunda kebaikan sekaligus mencegah pikiran larut dalam kecemasan masa depan.' },
-      { quote: 'Sesungguhnya bersama kesabaran ada pertolongan, bersama kesedihan ada jalan keluar, dan bersama kesulitan ada kemudahan.', source: 'HR. Ahmad No. 2803 (Wasiat kepada Ibnu Abbas)', reflection: 'Pertolongan Allah tidak pernah terlambat; ia selalu hadir beriringan dengan keteguhan hamba yang tetap menjaga prasangka baik-Nya.' },
-      { quote: 'Tangan yang di atas lebih baik daripada tangan yang di bawah.', source: 'HR. Bukhari No. 1427 & Muslim No. 1033', reflection: 'Memberi—baik berupa bantuan, ilmu, maupun ketenangan bagi orang lain—justru melapangkan dada pemberinya lebih dulu.' },
-      { quote: 'Dan katakanlah: Ya Tuhanku, masukkanlah aku secara masuk yang benar dan keluarkanlah aku secara keluar yang benar, dan berikanlah kepadaku dari sisi-Mu kekuasaan yang menolong.', source: 'QS. Al-Isra’: 80', reflection: 'Doa ini mengajarkan agar setiap awal dan akhir dari sebuah fase kehidupan selalu ditempuh dengan cara yang terhormat dan berada dalam bimbingan-Nya.' },
-      { quote: 'Ketahuilah bahwa kemenangan itu bersama kesabaran, jalan keluar bersama kesulitan, dan kemudahan bersama kesukaran.', source: 'HR. Tirmidzi', reflection: 'Hukum keseimbangan yang ditetapkan Allah memastikan bahwa setiap lorong sempit kehidupan selalu memiliki pintu keluar di ujungnya.' },
-      { quote: 'Dan rendahkanlah dirimu terhadap orang-orang yang beriman.', source: 'QS. Al-Hijr: 88', reflection: 'Kerendahan hati melunakkan ketegangan sosial dan menjaga jiwa tetap membumi di tengah pencapaian maupun ujian.' },
-      { quote: 'Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya.', source: 'HR. Ahmad & Ath-Thabrani', reflection: 'Ketika pikiran terasa buntu memikirkan diri sendiri, mengalihkan fokus untuk memberi manfaat kecil bagi sekitar sering kali langsung memulihkan makna hidup.' },
-      { quote: 'Dan apabila hamba-hamba-Ku bertanya kepadamu tentang Aku, maka (jawablah) bahwasanya Aku adalah dekat.', source: 'QS. Al-Baqarah: 186', reflection: 'Tidak ada jarak antara doa yang tulus dengan pendengaran Allah; kedekatan-Nya menjadi tempat pulang paling aman saat kita merasa sendirian.' }
-    ];
+      'Ketenangan & Jeda': {
+        category: 'Ketenangan Hati',
+        scenarios: [
+          { title: 'Melepas Kekhawatiran akan Hari Esok', text: 'Sebagian besar skenario buruk yang kita putar berulang kali di kepala tidak pernah terjadi di dunia nyata. Kembalikan kesadaran penuh pada tugas yang ada di hadapan hari ini.' },
+          { title: 'Memberi Ruang Jeda di Tengah Kesibukan', text: 'Produktif bukan berarti berlari tanpa henti sampai tumbang. Berhenti sepuluh menit untuk menarik napas dan menjauh dari layar justru memulihkan kejernihan mengambil keputusan.' },
+          { title: 'Mengurangi Kebisingan Informasi', text: 'Terlalu banyak menyerap kabar dan opini dari luar membuat batin kehilangan suaranya sendiri. Kurangi asupan informasi yang tidak relevan dengan kedamaian dan amanah Anda.' },
+          { title: 'Menutup Hari dengan Rasa Cukup', text: 'Sebelum tidur, lepaskan seluruh urusan yang belum selesai ke hari esok. Malam diciptakan agar tubuh dan jiwa kembali pulih dengan tenang.' }
+        ],
+        islam: [
+          { quote: 'Apabila engkau berada di waktu sore janganlah menunggu waktu pagi, dan apabila engkau berada di waktu pagi janganlah menunggu waktu sore.', source: 'HR. Bukhari No. 6416', reflection: 'Ajaran untuk hadir utuh pada waktu saat ini mencegah kita menunda kebaikan sekaligus mencegah pikiran larut dalam kecemasan masa depan.' },
+          { quote: 'Dan apabila hamba-hamba-Ku bertanya kepadamu tentang Aku, maka (jawablah) bahwasanya Aku adalah dekat.', source: 'QS. Al-Baqarah: 186', reflection: 'Tidak ada jarak antara doa yang tulus dengan pendengaran Allah; kedekatan-Nya menjadi tempat pulang paling aman saat pikiran terasa penuh.' },
+          { quote: 'Di antara tanda baiknya keislaman seseorang adalah meninggalkan hal-hal yang tidak bermanfaat baginya.', source: 'HR. Tirmidzi No. 2317', reflection: 'Ketenangan batin terbangun ketika kita berani memangkas kebisingan urusan dan kekhawatiran yang tidak membawa manfaat.' }
+        ],
+        philosophers: [
+          { quote: 'Kita lebih sering menderita dalam imajinasi daripada dalam kenyataan.', name: 'Seneca — Letters from a Stoic (Surat XIII)', reflection: 'Pikiran manusia gemar melukis ancaman masa depan yang belum tentu terjadi. Menguji rasa takut dengan fakta hari ini langsung memulihkan ketenangan.' },
+          { quote: 'Di mana pun engkau berada, jadilah hadir sepenuhnya di tempat itu.', name: 'Marcus Aurelius — Meditations', reflection: 'Membawa beban hari kemarin atau kekhawatiran hari esok ke dalam momen saat ini hanya merampas kedamaian yang sebenarnya tersedia.' },
+          { quote: 'Mulailah hidup segera, dan hitunglah setiap hari sebagai sebuah kehidupan yang utuh.', name: 'Seneca — Letters from a Stoic (Surat CI)', reflection: 'Setiap hari adalah satuan kehidupan yang lengkap; menjalaninya dengan sadar membuat kita tidak menunda ketenangan hingga nanti.' }
+        ],
+        synthesisTemplate: (sTitle) => `Tema "${sTitle}" mengingatkan kita untuk menarik pikiran dari kecemasan masa depan: hadirkan kesadaran penuh pada momen saat ini (Mindfulness Klasik) dan temukan rasa aman di sisi Allah yang Maha Dekat.`
+      },
 
-    const VERIFIED_PHILOSOPHER_BANK = [
-      { quote: 'Kita lebih sering menderita dalam imajinasi daripada dalam kenyataan.', name: 'Seneca — Letters from a Stoic (Surat XIII)', reflection: 'Pikiran manusia gemar melukis ancaman masa depan yang belum tentu terjadi. Menguji rasa takut dengan fakta objektif langsung memulihkan ketenangan.' },
-      { quote: 'Bukan peristiwa yang mengganggu manusia, melainkan penilaian mereka terhadap peristiwa tersebut.', name: 'Epictetus — Enchiridion (Bab 5)', reflection: 'Sebuah kejadian bersifat netral sampai pikiran kita memberinya label "bencana". Mengubah sudut pandang berarti mengubah beban emosionalnya.' },
-      { quote: 'Ketika engkau bangun di pagi hari, pikirkan betapa berharganya hak istimewa untuk hidup, bernapas, berpikir, menikmati, dan mencintai.', name: 'Marcus Aurelius — Meditations (Buku II)', reflection: 'Mengawali hari dengan kesadaran atas karunia dasar kehidupan membentengi pikiran dari keluhan-keluhan kecil yang tidak perlu.' },
-      { quote: 'Ketenangan adalah bentuk penguasaan diri tertinggi.', name: 'Confucius — Analects', reflection: 'Seseorang yang mampu menjaga kejernihan batinnya di tengah kekacauan luar memiliki kekuatan yang jauh melampaui keadaan di sekitarnya.' },
-      { quote: 'Mengetahui orang lain adalah kecerdasan; mengetahui diri sendiri adalah kebijaksanaan sejati.', name: 'Lao Tzu — Tao Te Ching (Bab 33)', reflection: 'Memahami batas kemampuan, pemicu emosi, dan nilai diri sendiri adalah fondasi utama untuk hidup selaras tanpa tekanan.' },
-      { quote: 'Kebahagiaan hidupmu bergantung pada kualitas pikiran-pikiranmu.', name: 'Marcus Aurelius — Meditations (Buku IV)', reflection: 'Apa yang kita izinkan menetap lama di dalam pikiran perlahan membentuk suasana hati dan arah tindakan kita sehari-hari.' },
-      { quote: 'Kesulitan menunjukkan siapa diri seseorang yang sebenarnya.', name: 'Epictetus — Discourses (Buku I)', reflection: 'Situasi nyaman tidak pernah menguji ketangguhan karakter; justru saat keadaan menekan, kualitas prinsip kita terlihat nyata.' },
-      { quote: 'Bukan seberapa banyak yang kita miliki, melainkan seberapa dalam kita menikmatinya, yang melahirkan kebahagiaan.', name: 'Charles Spurgeon / Refleksi Klasik Eudaemonia', reflection: 'Keutuhan pengalaman hidup lahir dari kehadiran penuh pada apa yang sedang dijalani, bukan dari akumulasi tanpa batas.' },
-      { quote: 'Kesabaran itu pahit, tetapi buahnya manis.', name: 'Jean-Jacques Rousseau — Émile', reflection: 'Menahan diri dari dorongan impulsif terasa berat di awal, namun selalu menghasilkan ketenteraman jangka panjang.' },
-      { quote: 'Mulailah hidup segera, dan hitunglah setiap hari sebagai sebuah kehidupan yang utuh.', name: 'Seneca — Letters from a Stoic (Surat CI)', reflection: 'Setiap hari adalah miniatur kehidupan yang lengkap; menjalaninya dengan sadar membuat kita tidak menunda ketenangan hingga masa pensiun atau nanti.' },
-      { quote: 'Apa yang menghalangi jalan menjadi jalan itu sendiri.', name: 'Marcus Aurelius — Meditations (Buku V)', reflection: 'Hambatan yang hadir di depan mata bukanlah akhir perjalanan, melainkan bahan baku untuk melatih kesabaran, kreativitas, dan keteguhan.' },
-      { quote: 'Manusia menaklukkan dunia dengan menaklukkan dirinya sendiri.', name: 'Zeno dari Citium — Fragmen Stoikisme', reflection: 'Kemenangan paling menentukan dalam hidup selalu terjadi di dalam ruang pengambilan keputusan pribadi sebelum kita berhadapan dengan dunia luar.' },
-      { quote: 'Jangan menuntut agar peristiwa terjadi seperti yang engkau inginkan, tetapi inginkanlah agar peristiwa terjadi sebagaimana mestinya, maka hidupmu akan mengalir tenang.', name: 'Epictetus — Enchiridion (Bab 8)', reflection: 'Menyelaraskan harapan dengan realitas yang sedang berjalan menghilangkan gesekan batin yang melelahkan.' },
-      { quote: 'Waktu menyembuhkan apa yang tidak dapat diselesaikan oleh nalar semata.', name: 'Seneca — Agamemnon', reflection: 'Beberapa luka dan kebingungan membutuhkan ruang waktu untuk mereda secara alami tanpa harus dipaksa selesai seketika.' },
-      { quote: 'Kebijaksanaan dimulai dari rasa takjub dan kerendahan hati.', name: 'Socrates — Plato’s Theaetetus', reflection: 'Kesediaan untuk terus bertanya dan belajar menjaga pikiran tetap segar dan terhindar dari kesombongan yang kaku.' },
-      { quote: 'Keunggulan bukanlah suatu tindakan tunggal, melainkan sebuah kebiasaan.', name: 'Aristoteles — Nicomachean Ethics (Buku II)', reflection: 'Karakter yang kokoh dibangun dari pilihan-pilihan kecil yang diulang secara konsisten setiap hari.' },
-      { quote: 'Di mana pun engkau berada, jadilah hadir sepenuhnya di tempat itu.', name: 'Marcus Aurelius — Meditations', reflection: 'Membawa beban hari kemarin atau kekhawatiran hari esok ke dalam momen saat ini hanya merampas ketenangan yang sebenarnya tersedia.' }
-    ];
+      'Sabar & Ketangguhan': {
+        category: 'Sabar & Proses',
+        scenarios: [
+          { title: 'Menghargai Langkah Kecil yang Konsisten', text: 'Perubahan besar jarang lahir dari satu lompatan dramatis, melainkan dari kebiasaan baik yang dijaga setiap hari meski terasa lambat dan sunyi.' },
+          { title: 'Tetap Teguh Saat Hasil Belum Tampak', text: 'Kesetiaan pada proses yang benar adalah ujian kualitas diri yang sesungguhnya sebelum seseorang dipercaya memikul hasil yang lebih besar.' },
+          { title: 'Bangkit Setelah Hari yang Kurang Baik', text: 'Satu hari yang berjalan buruk tidak mendefinisikan keseluruhan hidup Anda. Evaluasi bagian yang bisa diperbaiki, lalu tutup hari itu dengan lapang dada.' },
+          { title: 'Melihat Ujian sebagai Ruang Latihan Jiwa', text: 'Otot tidak pernah menguat tanpa beban, dan ketenangan batin tidak pernah teruji tanpa situasi yang menantang kesabaran.' }
+        ],
+        islam: [
+          { quote: 'Dan mintalah pertolongan (kepada Allah) dengan sabar dan salat.', source: 'QS. Al-Baqarah: 45', reflection: 'Sabar menjaga ketahanan langkah secara horizontal, sementara salat menyambungkan kembali jiwa secara vertikal kepada sumber kekuatan yang tak terbatas.' },
+          { quote: 'Dan bersabarlah, karena sesungguhnya Allah tidak menyia-nyiakan pahala orang-orang yang berbuat kebaikan.', source: 'QS. Hud: 115', reflection: 'Setiap ikhtiar jujur yang dilakukan dalam diam tetap tercatat sempurna di sisi Allah, meskipun manusia di sekitar belum menyadarinya.' },
+          { quote: 'Ketahuilah bahwa kemenangan itu bersama kesabaran, jalan keluar bersama kesulitan, dan kemudahan bersama kesukaran.', source: 'HR. Tirmidzi', reflection: 'Hukum keseimbangan yang ditetapkan Allah memastikan bahwa setiap lorong sempit kehidupan selalu memiliki pintu keluar di ujungnya.' }
+        ],
+        philosophers: [
+          { quote: 'Apa yang menghalangi jalan menjadi jalan itu sendiri.', name: 'Marcus Aurelius — Meditations (Buku V)', reflection: 'Hambatan yang hadir di depan mata bukanlah akhir perjalanan, melainkan bahan baku untuk melatih kesabaran dan keteguhan karakter.' },
+          { quote: 'Kesulitan menunjukkan siapa diri seseorang yang sebenarnya.', name: 'Epictetus — Discourses (Buku I)', reflection: 'Situasi nyaman tidak pernah menguji ketangguhan jiwa; justru saat keadaan menekan, kualitas prinsip kita terlihat nyata.' },
+          { quote: 'Keunggulan bukanlah suatu tindakan tunggal, melainkan sebuah kebiasaan.', name: 'Aristoteles — Nicomachean Ethics (Buku II)', reflection: 'Karakter yang kokoh dibangun dari kesabaran mengulang pilihan-pilihan kecil yang benar secara konsisten setiap hari.' }
+        ],
+        synthesisTemplate: (sTitle) => `Melalui "${sTitle}", kita belajar bahwa hambatan bukanlah penghalang melainkan jalan latihan karakter (Filsafat), dan setiap kesabaran dalam proses tidak akan pernah disia-siakan oleh Allah.`
+      },
+
+      'Syukur & Kecukupan': {
+        category: 'Syukur & Kecukupan',
+        scenarios: [
+          { title: 'Melihat Kembali Hal Biasa yang Istimewa', text: 'Hal-hal yang sering kita anggap biasa—napas yang lega, tubuh yang mampu melangkah, dan pikiran yang jernih—adalah doa yang sedang diperjuangkan orang lain di tempat berbeda.' },
+          { title: 'Menikmati Ketenangan Hari yang Biasa', text: 'Hari yang berjalan tenang tanpa gejolak besar sering kali luput disyukuri, padahal itulah bentuk stabilitas yang paling mahal harganya.' },
+          { title: 'Merapikan Ruang Sekitar untuk Menenangkan Pikiran', text: 'Kesederhanaan ruang kerja dan lingkungan sekitar membantu otak mengurangi beban visual sehingga pikiran lebih mudah fokus, cukup, dan bersyukur.' },
+          { title: 'Menyelaraskan Gaya Hidup dengan Kebutuhan Nyata', text: 'Banyak tekanan finansial dan batin muncul bukan karena kekurangan kebutuhan pokok, melainkan karena dorongan memenuhi standar gengsi lingkungan.' }
+        ],
+        islam: [
+          { quote: 'Barang siapa yang di pagi hari merasa aman di tempat tinggalnya, sehat badannya, dan memiliki makanan untuk hari itu, maka seolah-olah dunia telah dikumpulkan untuknya.', source: 'HR. Tirmidzi No. 2346', reflection: 'Hadis ini mengembalikan standar kebahagiaan pada tiga nikmat fundamental yang sering terlupakan karena kita terlalu sibuk mengejar hal-hal tambahan.' },
+          { quote: 'Sungguh menakjubkan urusan seorang mukmin, semua urusannya adalah baik baginya. Jika mendapat kelapangan ia bersyukur, dan jika ditimpa kesulitan ia bersabar.', source: 'HR. Muslim No. 2999', reflection: 'Standar keberhasilan dalam Islam lahir dari hati yang pandai mensyukuri kelapangan sekecil apa pun.' },
+          { quote: 'Sesungguhnya jika kamu bersyukur, niscaya Aku akan menambah (nikmat) kepadamu.', source: 'QS. Ibrahim: 7', reflection: 'Syukur membuka mata hati untuk melihat keberkahan pada apa yang sudah ada, sekaligus mengundang tambahan karunia dari Allah.' }
+        ],
+        philosophers: [
+          { quote: 'Ketika engkau bangun di pagi hari, pikirkan betapa berharganya hak istimewa untuk hidup, bernapas, berpikir, menikmati, dan mencintai.', name: 'Marcus Aurelius — Meditations (Buku II)', reflection: 'Mengawali hari dengan kesadaran atas karunia dasar kehidupan membentengi pikiran dari keluhan-keluhan kecil yang tidak perlu.' },
+          { quote: 'Jangan merusak apa yang engkau miliki dengan menginginkan apa yang tidak engkau miliki; ingatlah bahwa apa yang engkau miliki sekarang dulunya termasuk hal yang paling engkau harapkan.', name: 'Epicurus — Vatican Sayings (XXXV)', reflection: 'Ketenangan batin tercapai saat kita berhenti mengabaikan nikmat hari ini demi mengejar bayangan yang belum pasti.' },
+          { quote: 'Kebahagiaan hidupmu bergantung pada kualitas pikiran-pikiranmu.', name: 'Marcus Aurelius — Meditations (Buku IV)', reflection: 'Pikiran yang terlatih melihat kecukupan akan merasakan kelapangan bahkan dalam kesederhanaan.' }
+        ],
+        synthesisTemplate: (sTitle) => `Inti dari "${sTitle}" adalah menggeser fokus dari apa yang belum ada menuju apa yang sudah dimiliki: merawat pikiran yang merasa cukup (Filsafat) dan menghidupkan syukur atas nikmat-nikmat mendasar dari Allah.`
+      },
+
+      'Kejernihan & Kebijaksanaan': {
+        category: 'Kejernihan Pikir',
+        scenarios: [
+          { title: 'Membedakan Fakta dan Asumsi', text: 'Saat situasi terasa menekan, pisahkan antara fakta objektif yang benar-benar terjadi dengan tafsir ketakutan yang ditambahkan oleh pikiran kita sendiri.' },
+          { title: 'Menyederhanakan Masalah yang Rumit', text: 'Ketika persoalan terasa kusut, tuliskan inti masalahnya dalam satu kalimat singkat. Sering kali solusi muncul begitu kabut kerumitan disingkirkan.' },
+          { title: 'Terbuka untuk Belajar dari Siapa Saja', text: 'Mengakui bahwa kita belum mengetahui segalanya bukanlah kelemahan, melainkan pintu masuk menuju pertumbuhan intelektual dan kematangan jiwa.' },
+          { title: 'Menghargai Waktu sebagai Modal Utama', text: 'Harta yang hilang masih bisa dicari kembali, tetapi satu jam yang berlalu tidak akan pernah kembali dalam bentuk yang sama.' }
+        ],
+        islam: [
+          { quote: 'Mintalah fatwa kepada hatimu. Kebaikan adalah apa yang membuat jiwa dan hati merasa tenang, sedangkan dosa adalah apa yang meresahkan jiwa dan menimbulkan keraguan di dada.', source: 'HR. Ahmad & Ad-Darimi', reflection: 'Hati nurani yang jernih menjadi kompas internal yang menuntun kita memilih langkah yang lurus di tengah situasi yang membingungkan.' },
+          { quote: 'Dan katakanlah: Ya Tuhanku, masukkanlah aku secara masuk yang benar dan keluarkanlah aku secara keluar yang benar, dan berikanlah kepadamu dari sisi-Mu kekuasaan yang menolong.', source: 'QS. Al-Isra’: 80', reflection: 'Doa ini mengajarkan agar setiap keputusan penting selalu diawali dengan kejernihan niat dan memohon bimbingan kebenaran dari Allah.' },
+          { quote: 'Ya Tuhanku, tambahkanlah kepadaku ilmu pengetahuan.', source: 'QS. Taha: 114', reflection: 'Kerendahan hati intelektual untuk terus meminta tambahan ilmu menjaga akal tetap jernih dan terhindar dari keputusan gegabah.' }
+        ],
+        philosophers: [
+          { quote: 'Mengetahui orang lain adalah kecerdasan; mengetahui diri sendiri adalah kebijaksanaan sejati.', name: 'Lao Tzu — Tao Te Ching (Bab 33)', reflection: 'Memahami batas kemampuan, bias pikiran, dan nilai diri sendiri adalah fondasi utama untuk mengambil keputusan yang jernih.' },
+          { quote: 'Kebijaksanaan dimulai dari rasa takjub dan kerendahan hati.', name: 'Socrates — Plato’s Theaetetus', reflection: 'Kesediaan untuk terus menguji asumsi dan belajar menjaga pikiran tetap segar dan objektif.' },
+          { quote: 'Ketenangan adalah bentuk penguasaan diri tertinggi.', name: 'Confucius — Analects', reflection: 'Nalar yang jernih hanya dapat bekerja optimal ketika emosi dikendalikan dengan tenang.' }
+        ],
+        synthesisTemplate: (sTitle) => `Dalam "${sTitle}", kejernihan lahir dari perpaduan akal sehat yang rendah hati menguji asumsi (Filsafat) dan hati nurani yang lurus memohon petunjuk kebenaran kepada Allah.`
+      },
+
+      'Keikhlasan & Empati': {
+        category: 'Relasi & Empati',
+        scenarios: [
+          { title: 'Melakukan Kebaikan Tanpa Menunggu Balasan', text: 'Kecewa sering kali muncul karena kita diam-diam mencatat jasa dan menagih pengakuan. Lakukan kebaikan sebagai bagian dari prinsip diri, lalu lupakan.' },
+          { title: 'Mendengar Tanpa Tergesa-gesa Menghakimi', text: 'Setiap orang membawa pergulatan batin yang tidak selalu tampak di permukaan. Bersikap lembut dalam berinteraksi sering kali meringankan beban dua pihak sekaligus.' },
+          { title: 'Menjaga Lisan di Saat Sulit', text: 'Kata-kata yang terucap saat emosi bisa meninggalkan bekas panjang. Memilih diam sejenak jauh lebih menyelamatkan daripada berbicara tanpa kendali.' },
+          { title: 'Menyelaraskan Tindakan dengan Nilai Hidup', text: 'Kegelisahan batin sering kali merupakan sinyal bahwa aktivitas harian kita mulai menjauh dari prinsip moral dan ketulusan yang kita yakini.' }
+        ],
+        islam: [
+          { quote: 'Sesungguhnya Allah tidak melihat kepada rupa dan harta kalian, tetapi Dia melihat kepada hati dan amal kalian.', source: 'HR. Muslim No. 2564', reflection: 'Kesadaran bahwa penilaian tertinggi tertuju pada ketulusan hati membebaskan kita dari tekanan untuk terus mencari pengakuan manusia.' },
+          { quote: 'Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya.', source: 'HR. Ahmad & Ath-Thabrani', reflection: 'Ketika pikiran terasa sempit memikirkan diri sendiri, mengalihkan fokus untuk memberi manfaat dan empati bagi sekitar langsung melapangkan dada.' },
+          { quote: 'Dan rendahkanlah dirimu terhadap orang-orang yang beriman.', source: 'QS. Al-Hijr: 88', reflection: 'Kelembutan sikap dan kerendahan hati melunakkan ketegangan hubungan sosial serta menjaga martabat diri.' }
+        ],
+        philosophers: [
+          { quote: 'Kita dilahirkan untuk bekerja sama, seperti kaki, seperti tangan, seperti kelopak mata, seperti barisan gigi atas dan bawah.', name: 'Marcus Aurelius — Meditations (Buku II)', reflection: 'Manusia pada hakikatnya saling terhubung; bersikap sabar dan berempati kepada sesama adalah tindakan yang selaras dengan kodrat kemanusiaan.' },
+          { quote: 'Di mana ada manusia, di situ ada kesempatan untuk berbuat kebaikan.', name: 'Seneca — De Vita Beata (On the Happy Life)', reflection: 'Setiap pertemuan dengan orang lain adalah ruang untuk mempraktikkan kebajikan tanpa pamrih.' },
+          { quote: 'Jangan membuang waktu lagi memperdebatkan seperti apa seharusnya orang baik itu. Jadilah orang baik itu.', name: 'Marcus Aurelius — Meditations (Buku X)', reflection: 'Ketulusan karakter dibuktikan lewat tindakan nyata yang bermanfaat, bukan sekadar ucapan.' }
+        ],
+        synthesisTemplate: (sTitle) => `Pesan utama dari "${sTitle}" adalah memurnikan niat: berbuat baik dan berempati karena itu adalah kodrat kemanusiaan yang mulia (Filsafat) sekaligus amal tulus yang dinilai Allah dari kebersihan hati.`
+      }
+    };
 
     /**
-     * GENERATOR DETERMINISTIK 365 HARI UNIK (REF-001 s.d. REF-365)
-     * Menggunakan indeks koprima (31 x 19 x 17 = 10.013 kombinasi unik)
-     * sehingga 365 hari pertama dijamin 100% berbeda satu sama lain.
+     * GENERATOR DETERMINISTIK 365 HARI YANG SALING BERKESINAMBUNGAN (REF-001 s.d. REF-365)
+     * Setiap hari memilih satu Rumpun Tema (Cluster), lalu memasangkan Situasi, Dalil Islam,
+     * dan Pemikiran Filsuf DARI DALAM RUMPUN TEMA YANG SAMA agar selalu nyambung dan koheren.
      */
     function buildFullYearCuratedDatabase() {
       const fullYear = [...CORE_CURATED_DATA];
+      const clusterKeys = Object.keys(COHERENT_THEME_CLUSTERS);
       const totalDays = 365;
 
       for (let i = fullYear.length; i < totalDays; i++) {
         const dayNum = i + 1;
         const id = `REF-${String(dayNum).padStart(3, '0')}`;
 
-        // Indeks rotasi koprima agar kombinasi (Situasi + Dalil + Filsuf) tidak pernah berulang selama 365 hari
-        const sIdx = i % DAILY_SCENARIOS.length;
-        const iIdx = (i * 7 + Math.floor(i / DAILY_SCENARIOS.length)) % VERIFIED_ISLAM_BANK.length;
-        const pIdx = (i * 11 + Math.floor(i / VERIFIED_ISLAM_BANK.length)) % VERIFIED_PHILOSOPHER_BANK.length;
+        // Rotasi rumpun tema setiap hari sehingga tema harian selalu berganti namun 3 isinya tetap 1 rumpun
+        const clusterKey = clusterKeys[i % clusterKeys.length];
+        const cluster = COHERENT_THEME_CLUSTERS[clusterKey];
+        const roundInCluster = Math.floor(i / clusterKeys.length);
 
-        const scenario = DAILY_SCENARIOS[sIdx];
-        const islam = VERIFIED_ISLAM_BANK[iIdx];
-        const philo = VERIFIED_PHILOSOPHER_BANK[pIdx];
+        const sIdx = roundInCluster % cluster.scenarios.length;
+        const iIdx = (roundInCluster + Math.floor(roundInCluster / cluster.scenarios.length)) % cluster.islam.length;
+        const pIdx = (roundInCluster * 2 + Math.floor(roundInCluster / cluster.islam.length)) % cluster.philosophers.length;
 
-        const cyclePass = Math.floor(i / DAILY_SCENARIOS.length) + 1;
-        const suffix = cyclePass > 1 ? ` (Bagian ${cyclePass})` : '';
+        const scenario = cluster.scenarios[sIdx];
+        const islam = cluster.islam[iIdx];
+        const philo = cluster.philosophers[pIdx];
+
+        const cyclePass = Math.floor(roundInCluster / cluster.scenarios.length) + 1;
+        const suffix = cyclePass > 1 ? ` • Seri ${cyclePass}` : '';
 
         fullYear.push({
           id: id,
-          theme_category: scenario.theme,
+          theme_category: cluster.category,
           title: `${scenario.title}${suffix}`,
           daily_life_text: scenario.text,
           islam_quote: islam.quote,
@@ -513,7 +595,8 @@
           islam_reflection: islam.reflection,
           philosopher_quote: philo.quote,
           philosopher_name: philo.name,
-          philosopher_reflection: philo.reflection
+          philosopher_reflection: philo.reflection,
+          conclusion: cluster.synthesisTemplate(scenario.title)
         });
       }
 
@@ -524,9 +607,9 @@
 
     // STATE & STORAGE KEYS
     const STORAGE_KEYS = {
-      DB: 'sh_reflections_db_v2_365',
+      DB: 'sh_reflections_db_v3_coherent_365',
       LOGS: 'sh_user_logs_v1',
-      DAILY_LOCK: 'sh_daily_lock_v1',
+      DAILY_LOCK: 'sh_daily_lock_v2',
       CLOUD_URL: 'sh_cloud_url_v1',
       CLOUD_TOKEN: 'sh_cloud_token_v1',
       REMINDERS: 'sh_reminders_v1'
@@ -693,6 +776,8 @@
       document.getElementById('philosopher-quote').textContent = `“${item.philosopher_quote}”`;
       document.getElementById('philosopher-name').textContent = `— ${item.philosopher_name}`;
       document.getElementById('philosopher-reflection').textContent = item.philosopher_reflection;
+      document.getElementById('synthesis-conclusion').textContent =
+        item.conclusion || `Padukan ikhtiar terbaik dalam keseharian dengan kejernihan akal dan tawakal kepada Allah atas tema "${item.title}".`;
 
       // Update Catatan Pribadi & Tombol Favorit
       const log = userLogs[item.id];
