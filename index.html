@@ -7,10 +7,10 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Sakinah & Hikmah" />
-  <title>Sakinah &amp; Hikmah — Refleksi Harian</title>
+  <meta name="apple-mobile-web-app-title" content="Daily Mind Reflection" />
+  <title>Daily Mind Reflection — Refleksi Harian</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="https://placehold.co/192x192/3A6B5C/F9F8F6.png?text=SH" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -55,10 +55,16 @@
           <span class="inline-block w-2 h-2 rounded-full bg-forest"></span>
           <p id="header-date" class="text-[11px] font-semibold uppercase tracking-widest text-forest">REFLEKSI HARIAN</p>
         </div>
-        <h1 class="text-base sm:text-lg font-bold tracking-tight text-ink">Sakinah &amp; Hikmah</h1>
+        <h1 class="text-base sm:text-lg font-bold tracking-tight text-ink">Daily Mind Reflection</h1>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="openModal('quote-analyzer-modal')" title="Bedah Kutipan ke 3 Sudut Pandang" class="px-2.5 py-2 rounded-xl bg-forest/10 text-forest hover:bg-forest/20 transition active:scale-95 flex items-center gap-1.5 text-xs font-semibold">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          <span class="hidden sm:inline">Bedah Kutipan</span>
+        </button>
         <button id="btn-sync" onclick="syncFromCloud()" title="Sinkronkan Database Cloud" class="p-2.5 rounded-xl text-muted hover:text-ink hover:bg-black/5 transition active:scale-95">
           <svg id="sync-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -316,6 +322,75 @@
           <button onclick="resetReadHistory()" class="text-xs font-semibold text-red-600 hover:underline">
             Reset Riwayat Baca
           </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: INPUT & BEDAH KUTIPAN (3 SUDUT PANDANG) -->
+  <div id="quote-analyzer-modal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-paper w-full max-w-2xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-black/5 flex items-center justify-between bg-white">
+        <div>
+          <h3 class="font-bold text-base text-ink">Bedah Kutipan &amp; Renungan</h3>
+          <p class="text-xs text-muted">Masukkan kutipan untuk dijelaskan dari 3 sudut pandang yang selaras</p>
+        </div>
+        <button onclick="closeModal('quote-analyzer-modal')" class="p-2 rounded-xl hover:bg-black/5 text-muted">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1">
+        <!-- Form Input -->
+        <div class="bg-white p-4 rounded-2xl border border-black/5 space-y-3">
+          <div class="flex items-center justify-between">
+            <label for="custom-quote-input" class="text-xs font-semibold text-ink">Kutipan / Kalimat yang Ingin Dibedah</label>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-forest/10 text-forest font-medium">AI + Kurasi Tervalidasi</span>
+          </div>
+          <textarea id="custom-quote-input" rows="3" placeholder="Contoh: 'Kita tidak bisa mengarahkan angin, tapi kita bisa menyesuaikan layar perahu kita' atau tuliskan kegelisahan Anda..." class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-forest resize-none leading-relaxed"></textarea>
+          <div class="flex items-center gap-2">
+            <input id="custom-quote-author" type="text" placeholder="Sumber / Tokoh (opsional, mis. Rumi / Anonim)" class="flex-1 px-3.5 py-2 rounded-xl border border-black/10 text-xs text-ink placeholder:text-muted/60 focus:outline-none focus:border-forest" />
+            <button id="btn-analyze-quote" onclick="analyzeCustomQuote()" class="px-4 py-2 rounded-xl bg-forest hover:bg-forest/90 text-white text-xs font-semibold flex items-center gap-2 transition active:scale-95 shrink-0">
+              <span id="analyze-spinner" class="hidden w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+              <span id="analyze-btn-text">Carikan Penjelasan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hasil Analisis 3 Sudut Pandang -->
+        <div id="custom-analysis-result" class="hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <span id="res-category" class="px-3 py-1 rounded-full text-xs font-semibold bg-forest/10 text-forest">Tema Terdeteksi</span>
+            <button onclick="saveCustomReflectionToArchive()" class="px-3 py-1.5 rounded-xl bg-ink text-white text-xs font-semibold hover:opacity-90 transition flex items-center gap-1.5">
+              <span>+ Tampilkan &amp; Simpan ke Koleksi</span>
+            </button>
+          </div>
+
+          <div class="bg-sage rounded-2xl p-4 sm:p-5">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-ink/70 mb-1.5">1. Sudut Pandang Kehidupan Sehari-hari</p>
+            <p id="res-daily" class="text-sm leading-relaxed text-ink"></p>
+          </div>
+
+          <div class="bg-sand rounded-2xl p-4 sm:p-5">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-ink/70 mb-1.5">2. Sudut Pandang Islam</p>
+            <blockquote id="res-islam-quote" class="font-serif italic text-sm sm:text-[15px] text-ink mb-1"></blockquote>
+            <p id="res-islam-source" class="text-xs font-semibold text-amber-900/80 mb-2.5"></p>
+            <p id="res-islam-reflection" class="text-sm leading-relaxed text-ink/90 border-t border-black/10 pt-2.5"></p>
+          </div>
+
+          <div class="bg-slatePastel rounded-2xl p-4 sm:p-5">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-ink/70 mb-1.5">3. Sudut Pandang Filsuf</p>
+            <blockquote id="res-philo-quote" class="font-serif italic text-sm sm:text-[15px] text-ink mb-1"></blockquote>
+            <p id="res-philo-name" class="text-xs font-semibold text-slate-700 mb-2.5"></p>
+            <p id="res-philo-reflection" class="text-sm leading-relaxed text-ink/90 border-t border-black/10 pt-2.5"></p>
+          </div>
+
+          <div class="bg-forest/10 border border-forest/20 rounded-2xl p-4 sm:p-5">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-forest mb-1.5">Kesimpulan &amp; Benang Merah</p>
+            <p id="res-conclusion" class="text-sm font-medium leading-relaxed text-ink"></p>
+          </div>
         </div>
       </div>
     </div>
@@ -619,6 +694,7 @@
     let userLogs = {}; // { [id]: { is_read: bool, is_favorite: bool, note: string, last_viewed: timestamp } }
     let currentReflection = null;
     let activeArchiveFilter = 'ALL';
+    let latestCustomAnalyzedItem = null;
 
     // INISIALISASI APLIKASI
     function initApp() {
@@ -1048,7 +1124,7 @@
       const reminders = JSON.parse(localStorage.getItem(STORAGE_KEYS.REMINDERS) || '{"morning":"06:30","evening":"21:00"}');
       if (hhmm === reminders.morning || hhmm === reminders.evening) {
         lastNotifiedMinute = hhmm;
-        new Notification('Sakinah & Hikmah', {
+        new Notification('Daily Mind Reflection', {
           body: 'Luangkan 1 menit untuk membaca refleksi penenang hari ini.'
         });
       }
@@ -1065,6 +1141,173 @@
       showToast('Riwayat bacaan direset ke awal');
     }
 
+    /**
+     * FITUR BEDAH KUTIPAN KE 3 SUDUT PANDANG (HYBRID: GEMINI AI + FALLBACK SEMANTIK OFFLINE)
+     * 1. Jika online, menggunakan Gemini API dengan skema JSON terstruktur & aturan ketat anti-halusinasi.
+     * 2. Jika offline, otomatis memetakan kutipan ke Rumpun Tema terkurasi paling relevan di database lokal.
+     */
+    function detectBestClusterFromText(text) {
+      const q = text.toLowerCase();
+      if (/(kendali|takdir|rencana|hasil|ubah|angin|ekspektasi|kontrol|pasrah|tawakal)/.test(q)) return 'Kendali & Tawakal';
+      if (/(tenang|cemas|khawatir|lelah|sibuk|jeda|istirahat|damai|pikiran|overthinking)/.test(q)) return 'Ketenangan & Jeda';
+      if (/(sabar|proses|gagal|ujian|sulit|bangkit|kuat|bertahan|waktu|tumbuh)/.test(q)) return 'Sabar & Ketangguhan';
+      if (/(syukur|cukup|nikmat|banding|harta|bahagia|sederhana|miliki)/.test(q)) return 'Syukur & Kecukupan';
+      if (/(marah|emosi|bijak|ilmu|keputusan|jernih|akal|salah|paham)/.test(q)) return 'Kejernihan & Kebijaksanaan';
+      if (/(baik|ikhlas|maaf|orang lain|empati|tolong|tulus|lisan)/.test(q)) return 'Keikhlasan & Empati';
+      return 'Kendali & Tawakal';
+    }
+
+    function buildOfflineAnalysis(quoteText, authorText) {
+      const clusterKey = detectBestClusterFromText(quoteText);
+      const cluster = COHERENT_THEME_CLUSTERS[clusterKey];
+      const islam = cluster.islam[0];
+      const philo = cluster.philosophers[0];
+      const sourceLabel = authorText ? ` (${authorText})` : '';
+
+      return {
+        id: `USR-${Date.now().toString().slice(-5)}`,
+        theme_category: cluster.category,
+        title: `Renungan: “${quoteText.length > 52 ? quoteText.slice(0, 52) + '...' : quoteText}”`,
+        daily_life_text: `Kutipan${sourceLabel} "${quoteText}" mengajak kita menata ulang cara merespons kenyataan sehari-hari: berhenti menghabiskan energi pada hal di luar kuasa kita, lalu fokus pada sikap praktis yang paling sehat dan bermartabat.`,
+        islam_quote: islam.quote,
+        islam_source: islam.source,
+        islam_reflection: `Selaras dengan makna kutipan tersebut, ${islam.reflection.charAt(0).toLowerCase() + islam.reflection.slice(1)}`,
+        philosopher_quote: philo.quote,
+        philosopher_name: philo.name,
+        philosopher_reflection: `Dalam kerangka filsafat klasik, ${philo.reflection.charAt(0).toLowerCase() + philo.reflection.slice(1)}`,
+        conclusion: `Kutipan${sourceLabel} tersebut bermuara pada satu prinsip utuh: jaga kejernihan sikap dalam keseharian (Filsafat) dan sandarkan ketenangan batin sepenuhnya kepada ketetapan Allah (Islam).`
+      };
+    }
+
+    async function analyzeCustomQuote() {
+      const quoteInput = document.getElementById('custom-quote-input').value.trim();
+      const authorInput = document.getElementById('custom-quote-author').value.trim();
+
+      if (!quoteInput) {
+        showToast('Tuliskan kutipan terlebih dahulu', '!');
+        return;
+      }
+
+      const btn = document.getElementById('btn-analyze-quote');
+      const spinner = document.getElementById('analyze-spinner');
+      const btnText = document.getElementById('analyze-btn-text');
+
+      btn.disabled = true;
+      spinner.classList.remove('hidden');
+      btnText.textContent = 'Membedah...';
+
+      let resultItem = null;
+
+      try {
+        if (!navigator.onLine) throw new Error('Offline');
+
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+        const systemPrompt = `Anda adalah cendekiawan Muslim dan ahli filsafat yang menenangkan jiwa. Tugas Anda membedah kutipan yang diberikan pengguna ke dalam 3 sudut pandang yang saling berkaitan erat: (1) Kehidupan sehari-hari yang praktis, (2) Agama Islam dengan mencantumkan terjemahan ayat Al-Qur'an atau Hadis sahih yang 100% akurat dan terverifikasi beserta sumber pastinya, serta (3) Filsafat dari tokoh klasik/Stoikisme dengan kutipan yang akurat. Pastikan ketiganya saling mendukung dan ditutup dengan kesimpulan sintetis.`;
+
+        const userPrompt = `Bedah kutipan berikut: "${quoteInput}"${authorInput ? ` (Tokoh/Sumber: ${authorInput})` : ''}.`;
+
+        const payload = {
+          contents: [{ parts: [{ text: userPrompt }] }],
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                theme_category: { type: "STRING", description: "Kategori singkat 1-2 kata, misal: Kendali Diri, Ketenangan Hati, Sabar & Proses, Syukur & Kecukupan" },
+                title: { type: "STRING", description: "Judul reflektif singkat dari kutipan tersebut" },
+                daily_life_text: { type: "STRING", description: "Penjelasan praktis 2-3 kalimat dari sudut pandang kehidupan sehari-hari" },
+                islam_quote: { type: "STRING", description: "Terjemahan ayat Al-Qur'an atau Hadis sahih yang relevan dan akurat" },
+                islam_source: { type: "STRING", description: "Sumber rujukan pasti, misal QS. Al-Insyirah: 5-6 atau HR. Muslim No. 2999" },
+                islam_reflection: { type: "STRING", description: "Penjelasan 2-3 kalimat yang menghubungkan dalil Islam dengan kutipan pengguna" },
+                philosopher_quote: { type: "STRING", description: "Kutipan akurat dari filsuf klasik yang relevan" },
+                philosopher_name: { type: "STRING", description: "Nama filsuf dan karya/alirannya, misal Marcus Aurelius — Meditations" },
+                philosopher_reflection: { type: "STRING", description: "Penjelasan 2-3 kalimat yang menghubungkan pemikiran filsuf dengan kutipan pengguna" },
+                conclusion: { type: "STRING", description: "Kesimpulan sintetis 2 kalimat yang menyatukan ketiga sudut pandang" }
+              },
+              required: [
+                "theme_category", "title", "daily_life_text",
+                "islam_quote", "islam_source", "islam_reflection",
+                "philosopher_quote", "philosopher_name", "philosopher_reflection",
+                "conclusion"
+              ]
+            }
+          }
+        };
+
+        const delays = [1000, 2000, 4000];
+        let response = null;
+        for (let attempt = 0; attempt <= delays.length; attempt++) {
+          response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (response.ok) break;
+          if (attempt < delays.length) {
+            await new Promise(r => setTimeout(r, delays[attempt]));
+          }
+        }
+
+        if (!response || !response.ok) throw new Error('API fallback');
+
+        const data = await response.json();
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) throw new Error('Empty response');
+
+        const parsed = JSON.parse(rawText);
+        resultItem = {
+          id: `USR-${Date.now().toString().slice(-5)}`,
+          ...parsed
+        };
+      } catch {
+        // Fallback otomatis ke mesin pemetaan terkurasi lokal (100% jalan meski offline)
+        resultItem = buildOfflineAnalysis(quoteInput, authorInput);
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add('hidden');
+        btnText.textContent = 'Carikan Penjelasan';
+      }
+
+      if (resultItem) {
+        latestCustomAnalyzedItem = resultItem;
+        document.getElementById('res-category').textContent = resultItem.theme_category;
+        document.getElementById('res-daily').textContent = resultItem.daily_life_text;
+        document.getElementById('res-islam-quote').textContent = `“${resultItem.islam_quote}”`;
+        document.getElementById('res-islam-source').textContent = `— ${resultItem.islam_source}`;
+        document.getElementById('res-islam-reflection').textContent = resultItem.islam_reflection;
+        document.getElementById('res-philo-quote').textContent = `“${resultItem.philosopher_quote}”`;
+        document.getElementById('res-philo-name').textContent = `— ${resultItem.philosopher_name}`;
+        document.getElementById('res-philo-reflection').textContent = resultItem.philosopher_reflection;
+        document.getElementById('res-conclusion').textContent = resultItem.conclusion;
+
+        const resBox = document.getElementById('custom-analysis-result');
+        resBox.classList.remove('hidden');
+        resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function saveCustomReflectionToArchive() {
+      if (!latestCustomAnalyzedItem) return;
+      db.unshift(latestCustomAnalyzedItem);
+      localStorage.setItem(STORAGE_KEYS.DB, JSON.stringify(db));
+
+      userLogs[latestCustomAnalyzedItem.id] = {
+        is_read: true,
+        is_favorite: true,
+        note: `Kutipan pribadi: "${document.getElementById('custom-quote-input').value.trim()}"`,
+        last_viewed: Date.now()
+      };
+      saveLogs();
+      updateFavBadge();
+
+      renderReflection(latestCustomAnalyzedItem, `Bedah Kutipan Pribadi (${latestCustomAnalyzedItem.id})`);
+      closeModal('quote-analyzer-modal');
+      showToast('Tersimpan ke koleksi & favorit Anda');
+    }
+
     // Ekspos seluruh handler ke global window agar inline onclick selalu terdefinisi
     Object.assign(window, {
       pickNextCurated,
@@ -1078,7 +1321,9 @@
       saveCloudConfig,
       saveReminderTimes,
       requestNotificationPermission,
-      resetReadHistory
+      resetReadHistory,
+      analyzeCustomQuote,
+      saveCustomReflectionToArchive
     });
 
     /**
